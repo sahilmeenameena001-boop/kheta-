@@ -1571,7 +1571,7 @@ main,
 }
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line-d);
 }
 .value {
@@ -1893,10 +1893,6 @@ main,
   .values-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .value:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
   .detail-grid {
     grid-template-columns: 1fr;
   }
@@ -2074,4 +2070,58 @@ main,
 .wm-chambers .g {
   fill: inherit;
   stroke: none;
+}
+
+/* ---------- content-driven additions ---------- */
+.pc-tag {
+  margin: -4px 0 14px;
+  font: italic 400 18px var(--serif);
+  color: var(--brass);
+}
+.pc:hover .pc-tag {
+  color: var(--brass-hi);
+}
+.adv-notes {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+}
+.adv-notes li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.adv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.aside-card ul {
+  margin: 0 0 26px;
+  padding-left: 18px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.forums {
+  padding: clamp(90px, 10vw, 150px) 0;
+  background: var(--cream);
+}
+.forums-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 6vw;
+}
+.forums .info-list {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .forums-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -13,7 +13,7 @@ npm run preview   # serve dist/ on http://localhost:4177
 
 | What | Where |
 | --- | --- |
-| All copy, practice areas, contact details | `src/content.mjs` (empty phone/email/address are hidden) |
+| All copy, practice areas, contact details | `src/content.mjs`, written from `CONTENT/inex-*.json` (verified blocks only; empty phone/email/address are hidden) |
 | Page templates | `scripts/build-pages.mjs` |
 | Styles | `src/style.css` |
 | Animation | `src/main.js`, hero shader in `src/gl.js` |

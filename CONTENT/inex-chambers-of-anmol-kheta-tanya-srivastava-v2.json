@@ -1,0 +1,1989 @@
+{
+  "schema_version": 1,
+  "version": 2,
+  "record_id": "78a9824e3269",
+  "identity": {
+    "name": "Chambers of Anmol Kheta & Tanya Srivastava",
+    "name_key": "chambers of anmol kheta tanya srivastava",
+    "total_cases": 178,
+    "client_id": "19b21023-292b-4923-b4b0-f1aac3b83492",
+    "lead_key": "sc-3249-tanya-srivastava",
+    "enrolment": "D/5404/2017",
+    "courts": [
+      "Supreme Court of India, New Delhi",
+      "Principal Judge, Family Court, South, Saket Court, Delhi",
+      "Chief Metropolitan Magistrate, West, Tis Hazari Court, Delhi",
+      "District & Sessions Judge, North West, Rohini Court, Delhi",
+      "Chief Metropolitan Magistrate, South, Saket Court, Delhi",
+      "District & Sessions Judge, South West, Dwarka Court, Delhi",
+      "Principal Judge, Family Court, West, Tis Hazari Court, Delhi",
+      "Principal Judge, Family Court, Shahdara, Karkardooma Court, Delhi",
+      "CAT - Central Administrative Tribunal, Delhi, Delhi",
+      "Principal Judge, Family Court, South West, Dwarka Court, Delhi",
+      "Principal Judge, Family Court, North East, Karkardooma Court, Delhi",
+      "Chief Metropolitan Magistrate, Shahdara, Karkardooma Court, Delhi"
+    ],
+    "cities": [],
+    "firm_advocates": [
+      "Ms. TANYA SRIVASTAVA",
+      "ANMOL ANIL KHETA"
+    ]
+  },
+  "deliverable": "proposal",
+  "blocks": [
+    {
+      "id": "overview.personal_introduction",
+      "section": "overview",
+      "section_title": "Overview",
+      "title": "Personal Introduction",
+      "shape": "prose",
+      "state": "generated",
+      "heading": "Personal Introduction",
+      "tagline": "Litigation. Arbitration. Family Courts.",
+      "body": [
+        "Chambers of Anmol Kheta & Tanya Srivastava represents clients across multiple forums in Delhi, including the Supreme Court of India and various Family Courts at Saket, Tis Hazari, Karkardooma, Rohini, Dwarka, and Shahdara. The advocates appear in matters involving cheque bounce under the Negotiable Instruments Act, criminal law, writ and constitutional petitions, arbitration and alternative dispute resolution, corporate and commercial disputes, insolvency and bankruptcy, and civil litigation."
+      ],
+      "items": [],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:cheque_dishonour",
+          "label": "Court records confirmed by a reviewer (Cheque bounce (NI Act))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:cheque_bounce",
+          "label": "Practice area: Cheque bounce (NI Act s.138)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:case-type:criminal",
+          "label": "Court records confirmed by a reviewer (criminal)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:criminal",
+          "label": "Practice area: Criminal law",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:writ",
+          "label": "Court records confirmed by a reviewer (Writ petitions)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:writ_constitutional",
+          "label": "Practice area: Writ & constitutional",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:arbitration",
+          "label": "Court records confirmed by a reviewer (Arbitration)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:arbitration",
+          "label": "Practice area: Arbitration & ADR",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:commercial_civil",
+          "label": "Court records confirmed by a reviewer (Commercial and civil recovery)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:corporate_commercial",
+          "label": "Practice area: Corporate & commercial",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:ibc",
+          "label": "Court records confirmed by a reviewer (Insolvency (IBC))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:insolvency_ibc",
+          "label": "Practice area: Insolvency & bankruptcy (IBC)",
+          "as_of": null
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:civil_litigation",
+          "label": "Practice area: Civil litigation",
+          "as_of": null
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "overview.background",
+      "section": "overview",
+      "section_title": "Overview",
+      "title": "Background",
+      "shape": "prose",
+      "state": "generated",
+      "heading": "Background",
+      "tagline": null,
+      "body": [
+        "Enrolled in 2017 under Bar Council registration D/5404/2017, the advocates have appeared before the Supreme Court of India and multiple district and family courts in Delhi, including Saket, Tis Hazari, Karkardooma, Rohini, Dwarka, and Shahdara. Their practice extends to forums such as the Central Administrative Tribunal in Delhi, covering a broad range of judicial and quasi-judicial bodies."
+      ],
+      "items": [],
+      "basis": "verified",
+      "sources": [],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "overview.professional_identity",
+      "section": "overview",
+      "section_title": "Overview",
+      "title": "Professional Identity",
+      "shape": "prose",
+      "state": "generated",
+      "heading": "Professional Identity",
+      "tagline": null,
+      "body": [
+        "The practice encompasses criminal litigation, Supreme Court appeals and special leave petitions, commercial recovery, civil and miscellaneous litigation, cheque bounce cases under the Negotiable Instruments Act, writ petitions, insolvency and company law, and arbitration. The advocates represent clients in bail applications, criminal petitions including quashing and miscellaneous matters, writ petitions, and arbitration proceedings before the Supreme Court, High Courts, family courts, district courts, and administrative tribunals in Delhi."
+      ],
+      "items": [],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:cheque_dishonour",
+          "label": "Court records confirmed by a reviewer (Cheque bounce (NI Act))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:cheque_bounce",
+          "label": "Practice area: Cheque bounce (NI Act s.138)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:case-type:criminal",
+          "label": "Court records confirmed by a reviewer (criminal)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:criminal",
+          "label": "Practice area: Criminal law",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:writ",
+          "label": "Court records confirmed by a reviewer (Writ petitions)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:writ_constitutional",
+          "label": "Practice area: Writ & constitutional",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:arbitration",
+          "label": "Court records confirmed by a reviewer (Arbitration)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:arbitration",
+          "label": "Practice area: Arbitration & ADR",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:commercial_civil",
+          "label": "Court records confirmed by a reviewer (Commercial and civil recovery)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:corporate_commercial",
+          "label": "Practice area: Corporate & commercial",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:ibc",
+          "label": "Court records confirmed by a reviewer (Insolvency (IBC))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:insolvency_ibc",
+          "label": "Practice area: Insolvency & bankruptcy (IBC)",
+          "as_of": null
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:civil_litigation",
+          "label": "Practice area: Civil litigation",
+          "as_of": null
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "overview.profile_at_a_glance",
+      "section": "overview",
+      "section_title": "Overview",
+      "title": "Firm Profile at a Glance",
+      "shape": "rows",
+      "state": "generated",
+      "heading": "Firm Profile at a Glance",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": "Firm",
+          "text": "Chambers of Anmol Kheta & Tanya Srivastava",
+          "tagline": null
+        },
+        {
+          "label": "Advocates",
+          "text": "Ms. TANYA SRIVASTAVA and ANMOL ANIL KHETA",
+          "tagline": null
+        },
+        {
+          "label": "Courts",
+          "text": "Supreme Court of India, New Delhi, Saket Court, Delhi, Tis Hazari Court, Delhi, Karkardooma Court, Delhi, Dwarka Court, Delhi, Rohini Court, Delhi and Central Administrative Tribunal, Delhi",
+          "tagline": null
+        },
+        {
+          "label": "Practice areas",
+          "text": "Cheque bounce (NI Act s.138), Criminal law, Writ & constitutional, Arbitration & ADR, Corporate & commercial, Insolvency & bankruptcy (IBC) and Civil litigation",
+          "tagline": null
+        }
+      ],
+      "basis": "verified",
+      "sources": [],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "overview.practice_forums",
+      "section": "overview",
+      "section_title": "Overview",
+      "title": "Practice Areas and Forums",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Practice Areas and Forums",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": null,
+          "text": "Supreme Court of India, New Delhi",
+          "tagline": null,
+          "kind": "forum",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "Saket Court, Delhi",
+          "tagline": null,
+          "kind": "forum",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "Tis Hazari Court, Delhi",
+          "tagline": null,
+          "kind": "forum",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "Karkardooma Court, Delhi",
+          "tagline": null,
+          "kind": "forum",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "Dwarka Court, Delhi",
+          "tagline": null,
+          "kind": "forum",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "Rohini Court, Delhi",
+          "tagline": null,
+          "kind": "forum",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "Central Administrative Tribunal, Delhi",
+          "tagline": null,
+          "kind": "forum",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "High Court",
+          "tagline": null,
+          "kind": "forum",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "Criminal Litigation",
+          "tagline": null,
+          "kind": "area",
+          "basis": "verified"
+        },
+        {
+          "label": null,
+          "text": "Supreme Court Appeals & SLPs",
+          "tagline": null,
+          "kind": "area",
+          "basis": "verified"
+        }
+      ],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:cheque_dishonour",
+          "label": "Court records confirmed by a reviewer (Cheque bounce (NI Act))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:cheque_bounce",
+          "label": "Practice area: Cheque bounce (NI Act s.138)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:case-type:criminal",
+          "label": "Court records confirmed by a reviewer (criminal)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:criminal",
+          "label": "Practice area: Criminal law",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:writ",
+          "label": "Court records confirmed by a reviewer (Writ petitions)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:writ_constitutional",
+          "label": "Practice area: Writ & constitutional",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:arbitration",
+          "label": "Court records confirmed by a reviewer (Arbitration)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:arbitration",
+          "label": "Practice area: Arbitration & ADR",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:commercial_civil",
+          "label": "Court records confirmed by a reviewer (Commercial and civil recovery)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:corporate_commercial",
+          "label": "Practice area: Corporate & commercial",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:ibc",
+          "label": "Court records confirmed by a reviewer (Insolvency (IBC))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:insolvency_ibc",
+          "label": "Practice area: Insolvency & bankruptcy (IBC)",
+          "as_of": null
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:civil_litigation",
+          "label": "Practice area: Civil litigation",
+          "as_of": null
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "approach.educational_qualifications",
+      "section": "approach",
+      "section_title": "The Integrated Approach",
+      "title": "Educational Qualifications",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Educational Qualifications",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": null,
+          "text": "ILS Law College, Diploma · Corporate Law · 2015",
+          "tagline": null
+        },
+        {
+          "label": null,
+          "text": "St.Xaviers High School",
+          "tagline": null
+        },
+        {
+          "label": null,
+          "text": "Symbiosis Law School, Pune, Diploma in IPR · Intellectual Property Law · 2013 - 2014",
+          "tagline": null
+        },
+        {
+          "label": null,
+          "text": "Tagore International School, Delhi, 2010 - 2012",
+          "tagline": null
+        }
+      ],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-05eac0b6",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-1b8b926d",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-aefd08cb",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-bfef8cf4",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-fb6601c1",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-de4fc103",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "approach.academic_journey",
+      "section": "approach",
+      "section_title": "The Integrated Approach",
+      "title": "Academic Journey",
+      "shape": "prose",
+      "state": "generated",
+      "heading": "Academic Journey",
+      "tagline": null,
+      "body": [
+        "Tanya Srivastava completed a Diploma in Intellectual Property Law at Symbiosis Law School, Pune, in 2014. She also holds a Diploma in Corporate Law from ILS Law College, obtained in 2015. Her earlier education includes studies at Tagore International School, Delhi, from 2010 to 2012, and St. Xaviers High School."
+      ],
+      "items": [],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-05eac0b6",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-1b8b926d",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-aefd08cb",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-bfef8cf4",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-fb6601c1",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "research_claim",
+          "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-de4fc103",
+          "label": "Verified research claim (education)",
+          "as_of": "2026-12-07"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "approach.certifications_training",
+      "section": "approach",
+      "section_title": "The Integrated Approach",
+      "title": "Certifications & Training",
+      "shape": "list",
+      "state": "empty",
+      "heading": "Certifications & Training",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Certifications & Training\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "approach.academic_achievements",
+      "section": "approach",
+      "section_title": "The Integrated Approach",
+      "title": "Academic Achievements",
+      "shape": "list",
+      "state": "empty",
+      "heading": "Academic Achievements",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Academic Achievements\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "practice.practice_overview",
+      "section": "practice",
+      "section_title": "Practice Areas",
+      "title": "Practice Overview",
+      "shape": "prose",
+      "state": "generated",
+      "heading": "Practice Overview",
+      "tagline": "Litigation. Appeals. Arbitration.",
+      "body": [
+        "Chambers of Anmol Kheta & Tanya Srivastava handles matters in criminal litigation, commercial recovery, civil and miscellaneous litigation, and arbitration. The advocates appear in proceedings before the Supreme Court of India, various Family Courts, Chief Metropolitan Magistrate Courts, District and Sessions Courts, and the Central Administrative Tribunal in Delhi.",
+        "The practice covers Special Leave Petitions, civil and criminal appeals, bail applications, execution applications, writ petitions, and original applications. The advocates represent clients in forums including the Supreme Court, High Courts, Family Courts, and metropolitan magistrate courts across Delhi.",
+        "The matters arise under statutes such as the Negotiable Instruments Act, Bharatiya Nagarik Suraksha Sanhita, Bharatiya Nyaya Sanhita, Constitution of India, Arbitration and Conciliation Act, Indian Contract Act, Companies Act, and the Code of Civil Procedure. The Chambers engages in litigation and appellate work across these areas."
+      ],
+      "items": [],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:cheque_dishonour",
+          "label": "Court records confirmed by a reviewer (Cheque bounce (NI Act))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:cheque_bounce",
+          "label": "Practice area: Cheque bounce (NI Act s.138)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:case-type:criminal",
+          "label": "Court records confirmed by a reviewer (criminal)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:criminal",
+          "label": "Practice area: Criminal law",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:writ",
+          "label": "Court records confirmed by a reviewer (Writ petitions)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:writ_constitutional",
+          "label": "Practice area: Writ & constitutional",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:arbitration",
+          "label": "Court records confirmed by a reviewer (Arbitration)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:arbitration",
+          "label": "Practice area: Arbitration & ADR",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:commercial_civil",
+          "label": "Court records confirmed by a reviewer (Commercial and civil recovery)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:corporate_commercial",
+          "label": "Practice area: Corporate & commercial",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:ibc",
+          "label": "Court records confirmed by a reviewer (Insolvency (IBC))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:insolvency_ibc",
+          "label": "Practice area: Insolvency & bankruptcy (IBC)",
+          "as_of": null
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:civil_litigation",
+          "label": "Practice area: Civil litigation",
+          "as_of": null
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "practice.areas_of_practice",
+      "section": "practice",
+      "section_title": "Practice Areas",
+      "title": "Areas of Practice",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Areas of Practice",
+      "tagline": "Criminal Litigation. Supreme Court Appeals.",
+      "body": [],
+      "items": [
+        {
+          "label": "Criminal Litigation",
+          "text": "Tanya Srivastava and Anmol Kheta represent clients in criminal appeals, Special Leave Petitions (Criminal), and bail applications before the Supreme Court and District & Sessions Judges. Their work involves matters under the Bharatiya Nyaya Sanhita, Bharatiya Nagarik Suraksha Sanhita, and Bharatiya Sakshya Adhiniyam, 2023.",
+          "tagline": "Criminal Appeals. Bail Applications."
+        },
+        {
+          "label": "Supreme Court Appeals & SLPs",
+          "text": "The advocates appear in Special Leave Petitions (Civil), civil appeals, and transfer petitions before the Supreme Court and District & Sessions Judges. These matters involve civil disputes requiring appellate intervention at the highest judicial level.",
+          "tagline": "Civil Appeals. Transfer Petitions."
+        },
+        {
+          "label": "Commercial Recovery",
+          "text": "The Chambers handles execution applications and Special Leave Petitions (Civil) before the Supreme Court and Chief Metropolitan Magistrate, South, Saket Court. These matters arise under the Indian Contract Act, Specific Relief Act, and Companies Act, involving recovery of commercial debts and enforcement of contractual obligations.",
+          "tagline": "Execution Applications. Contract Disputes."
+        },
+        {
+          "label": "Civil & Miscellaneous Litigation",
+          "text": "The advocates appear in original applications and review petitions before the Principal Judge and the Central Administrative Tribunal, Delhi. These matters involve civil disputes governed by the Code of Civil Procedure, Limitation Act, and Indian Contract Act.",
+          "tagline": "Original Applications. Administrative Tribunal."
+        },
+        {
+          "label": "Cheque Bounce / NI Act",
+          "text": "Representation includes Special Leave Petitions (Criminal) and criminal appeals before the Supreme Court concerning cheque bounce cases under the Negotiable Instruments Act, Bharatiya Nagarik Suraksha Sanhita, and Code of Criminal Procedure.",
+          "tagline": "Negotiable Instruments. Criminal Appeals."
+        },
+        {
+          "label": "Writ & High Court Matters",
+          "text": "The advocates appear in writ petitions (civil) before the Supreme Court, dealing with matters arising under the Constitution of India, including fundamental rights and constitutional challenges.",
+          "tagline": "Writ Petitions. Constitutional Law."
+        },
+        {
+          "label": "Insolvency & Company Law",
+          "text": "The Chambers handles civil appeals before the Supreme Court involving insolvency and company law matters under the Insolvency and Bankruptcy Code, Companies Act, and Code of Civil Procedure.",
+          "tagline": "Insolvency Appeals. Company Law."
+        },
+        {
+          "label": "Arbitration",
+          "text": "Representation in civil appeals before the Supreme Court on matters arising under the Arbitration and Conciliation Act and Code of Civil Procedure, involving enforcement and challenge of arbitral awards.",
+          "tagline": "Arbitration Appeals. Civil Proceedings."
+        }
+      ],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:case-type:criminal",
+          "label": "Court records confirmed by a reviewer (criminal)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:criminal",
+          "label": "Practice area: Criminal law",
+          "as_of": null
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:commercial_civil",
+          "label": "Court records confirmed by a reviewer (Commercial and civil recovery)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:corporate_commercial",
+          "label": "Practice area: Corporate & commercial",
+          "as_of": null
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:civil_litigation",
+          "label": "Practice area: Civil litigation",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:cheque_dishonour",
+          "label": "Court records confirmed by a reviewer (Cheque bounce (NI Act))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:cheque_bounce",
+          "label": "Practice area: Cheque bounce (NI Act s.138)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:writ",
+          "label": "Court records confirmed by a reviewer (Writ petitions)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:writ_constitutional",
+          "label": "Practice area: Writ & constitutional",
+          "as_of": null
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:ibc",
+          "label": "Court records confirmed by a reviewer (Insolvency (IBC))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:insolvency_ibc",
+          "label": "Practice area: Insolvency & bankruptcy (IBC)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:arbitration",
+          "label": "Court records confirmed by a reviewer (Arbitration)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:arbitration",
+          "label": "Practice area: Arbitration & ADR",
+          "as_of": null
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "practice.matters_proceedings",
+      "section": "practice",
+      "section_title": "Practice Areas",
+      "title": "Matters & Proceedings",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Matters and Proceedings",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": "Bail Applications",
+          "text": "Ms. Tanya Srivastava and Anmol Anil Kheta appear in bail applications related to criminal law and cheque bounce cases under the Negotiable Instruments Act before the High Court. These proceedings involve seeking bail in matters where the accused faces charges under these laws.",
+          "tagline": null
+        },
+        {
+          "label": "Criminal Petitions",
+          "text": "The advocates represent clients in criminal miscellaneous cases and petitions for quashing of proceedings in the High Court. These include matters arising from cheque bounce allegations under the Negotiable Instruments Act and other criminal law issues.",
+          "tagline": null
+        },
+        {
+          "label": "Writ Petitions",
+          "text": "Ms. Tanya Srivastava and Anmol Anil Kheta appear in writ petitions before the High Court. These matters pertain to constitutional and administrative law issues requiring intervention through writ jurisdiction.",
+          "tagline": null
+        },
+        {
+          "label": "Arbitration Proceedings",
+          "text": "The advocates handle arbitration petitions before the High Court. Their involvement covers disputes submitted to arbitration and related applications under the Arbitration and Conciliation Act.",
+          "tagline": null
+        }
+      ],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "practice.statutory_framework",
+      "section": "practice",
+      "section_title": "Practice Areas",
+      "title": "Legal & Statutory Framework",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Legal and Statutory Framework",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": "Criminal Law Statutes",
+          "text": "The practice involves proceedings under the Bharatiya Nyaya Sanhita, Bharatiya Nagarik Suraksha Sanhita, and Bharatiya Sakshya Adhiniyam, 2023, which govern criminal litigation matters handled by the advocates.",
+          "tagline": null
+        },
+        {
+          "label": "Commercial Recovery Laws",
+          "text": "Matters include applications under the Indian Contract Act, Specific Relief Act, and Companies Act, 2013, addressing commercial recovery and related disputes.",
+          "tagline": null
+        },
+        {
+          "label": "Civil Procedure and Limitation",
+          "text": "The advocates conduct civil and miscellaneous litigation governed by the Code of Civil Procedure, 1908, and the Limitation Act, 1963.",
+          "tagline": null
+        },
+        {
+          "label": "Cheque Bounce and Criminal Procedure",
+          "text": "Proceedings under the Negotiable Instruments Act, 1881, and the Code of Criminal Procedure, 1973, form part of the practice, particularly in cheque bounce cases.",
+          "tagline": null
+        },
+        {
+          "label": "Constitutional Law",
+          "text": "Writ and High Court matters involve constitutional law governed by the Constitution of India.",
+          "tagline": null
+        },
+        {
+          "label": "Insolvency and Company Law",
+          "text": "The practice covers insolvency and company law matters under the Insolvency and Bankruptcy Code, 2016.",
+          "tagline": null
+        },
+        {
+          "label": "Arbitration Law",
+          "text": "Arbitration proceedings are conducted under the Arbitration and Conciliation Act, 1996.",
+          "tagline": null
+        }
+      ],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:case-type:criminal",
+          "label": "Court records confirmed by a reviewer (criminal)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:criminal",
+          "label": "Practice area: Criminal law",
+          "as_of": null
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:commercial_civil",
+          "label": "Court records confirmed by a reviewer (Commercial and civil recovery)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:corporate_commercial",
+          "label": "Practice area: Corporate & commercial",
+          "as_of": null
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:civil_litigation",
+          "label": "Practice area: Civil litigation",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:cheque_dishonour",
+          "label": "Court records confirmed by a reviewer (Cheque bounce (NI Act))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:cheque_bounce",
+          "label": "Practice area: Cheque bounce (NI Act s.138)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:writ",
+          "label": "Court records confirmed by a reviewer (Writ petitions)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:writ_constitutional",
+          "label": "Practice area: Writ & constitutional",
+          "as_of": null
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:ibc",
+          "label": "Court records confirmed by a reviewer (Insolvency (IBC))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:insolvency_ibc",
+          "label": "Practice area: Insolvency & bankruptcy (IBC)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:arbitration",
+          "label": "Court records confirmed by a reviewer (Arbitration)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:arbitration",
+          "label": "Practice area: Arbitration & ADR",
+          "as_of": null
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "practice.courts_jurisdiction",
+      "section": "practice",
+      "section_title": "Practice Areas",
+      "title": "Courts & Jurisdiction",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Courts & Jurisdiction",
+      "tagline": "Supreme Court. Family Courts. Tribunals.",
+      "body": [],
+      "items": [
+        {
+          "label": "Supreme Court of India",
+          "text": "Ms. Tanya Srivastava and Anmol Anil Kheta appear before the Supreme Court of India, New Delhi, representing clients in matters that reach the apex judicial forum of the country.",
+          "tagline": "Supreme Court. Civil Appeals."
+        },
+        {
+          "label": "Family Courts, Delhi",
+          "text": "The advocates represent parties in family courts across Delhi, including South (Saket Court), West (Tis Hazari Court), Shahdara (Karkardooma Court), and South West (Dwarka Court). These courts handle matrimonial disputes, maintenance, custody, and related family law matters.",
+          "tagline": "Family Courts. Matrimonial Matters."
+        },
+        {
+          "label": "Criminal Courts, Delhi",
+          "text": "Appearances before Chief Metropolitan Magistrate courts in West (Tis Hazari Court) and South (Saket Court) involve criminal matters, including bail applications and other criminal petitions.",
+          "tagline": "Criminal Courts. Magistrate Proceedings."
+        },
+        {
+          "label": "District & Sessions Courts, Delhi",
+          "text": "The advocates appear in District & Sessions Courts in North West (Rohini Court) and South West (Dwarka Court), handling criminal trials and sessions matters within their jurisdiction.",
+          "tagline": "Sessions Courts. Criminal Trials."
+        },
+        {
+          "label": "Central Administrative Tribunal, Delhi",
+          "text": "Representation before the Central Administrative Tribunal, Delhi, involves administrative and service law disputes concerning government employees and related issues.",
+          "tagline": "Administrative Tribunal. Service Matters."
+        }
+      ],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "practice.procedural_work",
+      "section": "practice",
+      "section_title": "Practice Areas",
+      "title": "Litigation & Procedural Work",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Litigation & Procedural Work",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": "Bail Applications",
+          "text": "Ms. Tanya Srivastava and Anmol Anil Kheta handle bail applications in High Courts related to cheque bounce cases under the Negotiable Instruments Act and other criminal law matters. Their work includes filing applications, responding to notices, and presenting arguments for bail consideration.",
+          "tagline": null
+        },
+        {
+          "label": "Criminal Petitions",
+          "text": "The advocates represent clients in criminal miscellaneous petitions and quashing petitions before the High Court, particularly in matters arising from cheque bounce cases and other criminal proceedings. This involves filing petitions, managing notices, and arguing for relief or dismissal.",
+          "tagline": null
+        },
+        {
+          "label": "Writ Petitions",
+          "text": "Appearances in writ petitions before the High Court cover constitutional and administrative law issues. The advocates file petitions, respond to counter-affidavits, and argue on matters involving fundamental rights and statutory compliance.",
+          "tagline": null
+        },
+        {
+          "label": "Arbitration Proceedings",
+          "text": "The advocates engage in arbitration matters before the High Court, handling petitions related to arbitration disputes. Their procedural work includes filing arbitration petitions, managing notices and replies, and presenting arguments for resolution through alternative dispute mechanisms.",
+          "tagline": null
+        }
+      ],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "practice.additional_skills",
+      "section": "practice",
+      "section_title": "Practice Areas",
+      "title": "Additional Skills",
+      "shape": "list",
+      "state": "empty",
+      "heading": "Additional Skills",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Additional Skills\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "litigation.professional_experience",
+      "section": "litigation",
+      "section_title": "Professional & Commercial Litigation",
+      "title": "Professional Experience",
+      "shape": "prose",
+      "state": "generated",
+      "heading": "Professional Experience",
+      "tagline": "Criminal Litigation. Supreme Court Appeals.",
+      "body": [
+        "Ms. Tanya Srivastava and Anmol Anil Kheta appear in criminal litigation matters including Special Leave Petitions, criminal appeals, and bail applications before the Supreme Court and District & Sessions Judge courts. They handle commercial recovery through execution applications and Special Leave Petitions in the Supreme Court and Chief Metropolitan Magistrate courts. Their practice extends to civil and miscellaneous litigation before the Principal Judge and Central Administrative Tribunal, cheque bounce cases under the NI Act, writ petitions in the Supreme Court, and insolvency, company law, and arbitration matters across various forums in Delhi."
+      ],
+      "items": [],
+      "basis": "verified",
+      "sources": [
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:cheque_dishonour",
+          "label": "Court records confirmed by a reviewer (Cheque bounce (NI Act))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:cheque_bounce",
+          "label": "Practice area: Cheque bounce (NI Act s.138)",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:case-type:criminal",
+          "label": "Court records confirmed by a reviewer (criminal)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:criminal",
+          "label": "Practice area: Criminal law",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:writ",
+          "label": "Court records confirmed by a reviewer (Writ petitions)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:writ_constitutional",
+          "label": "Practice area: Writ & constitutional",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:arbitration",
+          "label": "Court records confirmed by a reviewer (Arbitration)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:arbitration",
+          "label": "Practice area: Arbitration & ADR",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:commercial_civil",
+          "label": "Court records confirmed by a reviewer (Commercial and civil recovery)",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:corporate_commercial",
+          "label": "Practice area: Corporate & commercial",
+          "as_of": null
+        },
+        {
+          "kind": "court_record",
+          "ref": "research:sc-3249-tanya-srivastava:confirmed-records:ibc",
+          "label": "Court records confirmed by a reviewer (Insolvency (IBC))",
+          "as_of": "2026-12-07"
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:insolvency_ibc",
+          "label": "Practice area: Insolvency & bankruptcy (IBC)",
+          "as_of": null
+        },
+        {
+          "kind": "taxonomy",
+          "ref": "practice_areas_taxonomy:civil_litigation",
+          "label": "Practice area: Civil litigation",
+          "as_of": null
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "litigation.roles_responsibilities",
+      "section": "litigation",
+      "section_title": "Professional & Commercial Litigation",
+      "title": "Roles & Responsibilities",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Roles & Responsibilities",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": "Associate Experience",
+          "text": "Ms. Tanya Srivastava and Anmol Anil Kheta served as associates in multiple law chambers, engaging in litigation matters involving filing applications, notices, status reports, arguments, and orders across criminal, civil, and arbitration domains.",
+          "tagline": null
+        },
+        {
+          "label": "Founder",
+          "text": "They founded the Chambers of Anmol Kheta & Tanya Srivastava, representing clients in bail applications, criminal petitions, writ petitions, and arbitration proceedings through all procedural stages including filing, notices, replies, hearings, and orders.",
+          "tagline": null
+        },
+        {
+          "label": "Bail Applications",
+          "text": "The advocates manage bail applications through filing, securing notices to the State or Additional Public Prosecutor, obtaining status reports, presenting oral arguments, and receiving judicial orders granting or rejecting bail.",
+          "tagline": null
+        },
+        {
+          "label": "Criminal Petitions",
+          "text": "They handle criminal petitions involving filing before the roster bench, issuing notices to the State and complainants, receiving investigation status reports, arguing abuse of process, and obtaining orders quashing proceedings or dismissing petitions.",
+          "tagline": null
+        },
+        {
+          "label": "Writ Petitions",
+          "text": "Their work in writ petitions includes filing before the roster or subject bench, securing notices to respondents, managing counter-affidavits, conducting final hearings on legality, and receiving judgments that allow, dismiss, or dispose of petitions with directions.",
+          "tagline": null
+        },
+        {
+          "label": "Arbitration Proceedings",
+          "text": "The advocates conduct arbitration matters by filing petitions before the arbitration roster, issuing notices to respondents, receiving replies, presenting arguments within statutory timelines, and obtaining orders on appointments, interim relief, or awards.",
+          "tagline": null
+        }
+      ],
+      "basis": "inferred",
+      "sources": [
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:BAIL APPLN",
+          "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:CRL.M.C",
+          "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:W.P.(C)",
+          "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+          "as_of": "2026-11-16"
+        },
+        {
+          "kind": "playbook",
+          "ref": "2026-11-16:ARB.P",
+          "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+          "as_of": "2026-11-16"
+        }
+      ],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "litigation.internships_training",
+      "section": "litigation",
+      "section_title": "Professional & Commercial Litigation",
+      "title": "Internships & Training",
+      "shape": "list",
+      "state": "empty",
+      "heading": "Internships & Training",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Internships & Training\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "litigation.collaborations",
+      "section": "litigation",
+      "section_title": "Professional & Commercial Litigation",
+      "title": "Collaborations",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Collaborations",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": null,
+          "text": "Chambers of Anmol Kheta & Tanya Srivastava",
+          "tagline": null
+        }
+      ],
+      "basis": "verified",
+      "sources": [],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "litigation.significant_contributions",
+      "section": "litigation",
+      "section_title": "Professional & Commercial Litigation",
+      "title": "Significant Contributions",
+      "shape": "list",
+      "state": "empty",
+      "heading": "Significant Contributions",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Significant Contributions\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "advantage.personal_values",
+      "section": "advantage",
+      "section_title": "The Advantage & Client Commitment",
+      "title": "Personal Values",
+      "shape": "list",
+      "state": "generated",
+      "heading": "Personal Values",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": null,
+          "text": "integrity",
+          "tagline": null
+        },
+        {
+          "label": null,
+          "text": "expertise",
+          "tagline": null
+        },
+        {
+          "label": null,
+          "text": "trust",
+          "tagline": null
+        },
+        {
+          "label": null,
+          "text": "discretion",
+          "tagline": null
+        }
+      ],
+      "basis": "verified",
+      "sources": [],
+      "gap_reason": null,
+      "flags": [
+        "No claims of expertise, specialisation, experience or track record for the firm or any person (Rule 36). Describe what a process involves instead. (\"expertise\")"
+      ],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "advantage.working_philosophy",
+      "section": "advantage",
+      "section_title": "The Advantage & Client Commitment",
+      "title": "Working Philosophy",
+      "shape": "prose",
+      "state": "empty",
+      "heading": "Working Philosophy",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Working Philosophy\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "advantage.interests_passions",
+      "section": "advantage",
+      "section_title": "The Advantage & Client Commitment",
+      "title": "Interests & Passions",
+      "shape": "list",
+      "state": "empty",
+      "heading": "Interests & Passions",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Interests & Passions\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "advantage.long_term_vision",
+      "section": "advantage",
+      "section_title": "The Advantage & Client Commitment",
+      "title": "Long-Term Vision",
+      "shape": "prose",
+      "state": "empty",
+      "heading": "Long-Term Vision",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Long-Term Vision\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "advantage.future_goals",
+      "section": "advantage",
+      "section_title": "The Advantage & Client Commitment",
+      "title": "Future Goals",
+      "shape": "list",
+      "state": "empty",
+      "heading": "Future Goals",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Future Goals\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "contact.contact_information",
+      "section": "contact",
+      "section_title": "Contact & Offices",
+      "title": "Contact Information",
+      "shape": "rows",
+      "state": "empty",
+      "heading": "Contact Information",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Contact Information\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "contact.professional_email",
+      "section": "contact",
+      "section_title": "Contact & Offices",
+      "title": "Professional Email",
+      "shape": "rows",
+      "state": "empty",
+      "heading": "Professional Email",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Professional Email\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "contact.linkedin_profile",
+      "section": "contact",
+      "section_title": "Contact & Offices",
+      "title": "LinkedIn Profile",
+      "shape": "rows",
+      "state": "generated",
+      "heading": "LinkedIn Profile",
+      "tagline": null,
+      "body": [],
+      "items": [
+        {
+          "label": "LinkedIn",
+          "text": "https://www.linkedin.com/in/anmol-kheta-33533843",
+          "tagline": null
+        }
+      ],
+      "basis": "verified",
+      "sources": [],
+      "gap_reason": null,
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "contact.portfolio_website",
+      "section": "contact",
+      "section_title": "Contact & Offices",
+      "title": "Portfolio / Personal Website",
+      "shape": "rows",
+      "state": "empty",
+      "heading": "Portfolio / Personal Website",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Portfolio / Personal Website\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    },
+    {
+      "id": "contact.other_platforms",
+      "section": "contact",
+      "section_title": "Contact & Offices",
+      "title": "Other Relevant Platforms",
+      "shape": "rows",
+      "state": "empty",
+      "heading": "Other Relevant Platforms",
+      "tagline": null,
+      "body": [],
+      "items": [],
+      "basis": "unknown",
+      "sources": [],
+      "gap_reason": "Nothing on record supplies \"Other Relevant Platforms\". Add it in lawyer research or client intelligence and run INEX again.",
+      "flags": [],
+      "edited_at": null,
+      "edited_by": null
+    }
+  ],
+  "gaps": [
+    {
+      "section": "editorial",
+      "state": "none_on_record",
+      "reason": "No brief or content plan is on record."
+    }
+  ],
+  "notices": [
+    {
+      "section": "advocate",
+      "code": "source_note",
+      "message": "Some records with no research category were placed in a practice area by their Playbook case type."
+    },
+    {
+      "section": "practice_areas",
+      "code": "source_note",
+      "message": "Court record category \"Execution\" matches \"Execution of decrees & awards\", which is a step that follows a decree or award, not a practice area, so it was left out."
+    },
+    {
+      "section": "practice_areas",
+      "code": "source_note",
+      "message": "Topic label \"Supreme Court Appeals & SLPs\" has no practice area in the taxonomy (names a court, not a field of law), so it was left out."
+    },
+    {
+      "section": "editorial",
+      "code": "source_note",
+      "message": "No content plan has been built for this lead yet."
+    },
+    {
+      "section": "statutes",
+      "code": "applicability_not_established",
+      "message": "10 provisions could not be established for the date in question (NIA, BNSS, CRPC, BNS, BSA, CONST, ACA, CPC, ICA, SRA). Do not present the text on file as the law on that date."
+    }
+  ],
+  "sources": [
+    {
+      "kind": "court_record",
+      "ref": "research:sc-3249-tanya-srivastava:confirmed-records:cheque_dishonour",
+      "label": "Court records confirmed by a reviewer (Cheque bounce (NI Act))",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "taxonomy",
+      "ref": "practice_areas_taxonomy:cheque_bounce",
+      "label": "Practice area: Cheque bounce (NI Act s.138)",
+      "as_of": null
+    },
+    {
+      "kind": "court_record",
+      "ref": "research:sc-3249-tanya-srivastava:confirmed-records:case-type:criminal",
+      "label": "Court records confirmed by a reviewer (criminal)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "taxonomy",
+      "ref": "practice_areas_taxonomy:criminal",
+      "label": "Practice area: Criminal law",
+      "as_of": null
+    },
+    {
+      "kind": "court_record",
+      "ref": "research:sc-3249-tanya-srivastava:confirmed-records:writ",
+      "label": "Court records confirmed by a reviewer (Writ petitions)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "taxonomy",
+      "ref": "practice_areas_taxonomy:writ_constitutional",
+      "label": "Practice area: Writ & constitutional",
+      "as_of": null
+    },
+    {
+      "kind": "court_record",
+      "ref": "research:sc-3249-tanya-srivastava:confirmed-records:arbitration",
+      "label": "Court records confirmed by a reviewer (Arbitration)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "taxonomy",
+      "ref": "practice_areas_taxonomy:arbitration",
+      "label": "Practice area: Arbitration & ADR",
+      "as_of": null
+    },
+    {
+      "kind": "court_record",
+      "ref": "research:sc-3249-tanya-srivastava:confirmed-records:commercial_civil",
+      "label": "Court records confirmed by a reviewer (Commercial and civil recovery)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "taxonomy",
+      "ref": "practice_areas_taxonomy:corporate_commercial",
+      "label": "Practice area: Corporate & commercial",
+      "as_of": null
+    },
+    {
+      "kind": "court_record",
+      "ref": "research:sc-3249-tanya-srivastava:confirmed-records:ibc",
+      "label": "Court records confirmed by a reviewer (Insolvency (IBC))",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "taxonomy",
+      "ref": "practice_areas_taxonomy:insolvency_ibc",
+      "label": "Practice area: Insolvency & bankruptcy (IBC)",
+      "as_of": null
+    },
+    {
+      "kind": "taxonomy",
+      "ref": "practice_areas_taxonomy:civil_litigation",
+      "label": "Practice area: Civil litigation",
+      "as_of": null
+    },
+    {
+      "kind": "playbook",
+      "ref": "2026-11-16:BAIL APPLN",
+      "label": "Advocate's Playbook: BAIL APPLN (High Court), guidance for the Bail family",
+      "as_of": "2026-11-16"
+    },
+    {
+      "kind": "playbook",
+      "ref": "2026-11-16:CRL.M.C",
+      "label": "Advocate's Playbook: CRL.M.C (High Court), guidance for the Criminal petitions (quashing and misc.) family",
+      "as_of": "2026-11-16"
+    },
+    {
+      "kind": "playbook",
+      "ref": "2026-11-16:W.P.(C)",
+      "label": "Advocate's Playbook: W.P.(C) (High Court), guidance for the Writ petitions family",
+      "as_of": "2026-11-16"
+    },
+    {
+      "kind": "playbook",
+      "ref": "2026-11-16:ARB.P",
+      "label": "Advocate's Playbook: ARB.P (High Court), guidance for the Arbitration family",
+      "as_of": "2026-11-16"
+    },
+    {
+      "kind": "research_claim",
+      "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-05eac0b6",
+      "label": "Verified research claim (education)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "research_claim",
+      "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-1b8b926d",
+      "label": "Verified research claim (education)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "research_claim",
+      "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-aefd08cb",
+      "label": "Verified research claim (education)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "research_claim",
+      "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-bfef8cf4",
+      "label": "Verified research claim (education)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "research_claim",
+      "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-fb6601c1",
+      "label": "Verified research claim (education)",
+      "as_of": "2026-12-07"
+    },
+    {
+      "kind": "research_claim",
+      "ref": "research:sc-3249-tanya-srivastava:claim:cl-li-de4fc103",
+      "label": "Verified research claim (education)",
+      "as_of": "2026-12-07"
+    }
+  ],
+  "source_as_of": "2026-12-07",
+  "context_hash": "e7683174a2ea298be7e963f298e4d598bb247f6d8aaad9f0035a37aa3aa2cd6d",
+  "source_basis": "Criminal Litigation:97:55:40|Supreme Court Appeals & SLPs:53:21:28|Commercial Recovery:4:2:2|Civil & Miscellaneous Litigation:4:4:0|Cheque Bounce / NI Act:2:2:0|Writ & High Court Matters:2:1:1|Insolvency & Company Law:1:0:1|Arbitration:1:0:1",
+  "run": {
+    "at": "2026-12-07T20:06:44.081Z",
+    "by": "shivam@shadowcreativelabs.in",
+    "model": "gpt-4.1-mini",
+    "cost_inr": 1.6475,
+    "usage": {
+      "prompt_tokens": 28451,
+      "completion_tokens": 4588,
+      "calls": 9
+    },
+    "stubbed": false,
+    "warnings": [
+      "practice.matters_proceedings: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"cheque bounce cases under the negotiable instruments act\")",
+      "practice.statutory_framework: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"governed by the code of civil\")",
+      "practice.areas_of_practice: Already said in \"practice_overview\". Each field covers different ground — cut it here, or say it differently. (\"the negotiable instruments act bharatiya nagarik suraksha sanhita\")",
+      "practice.matters_proceedings: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"cheque bounce cases under the negotiable instruments act\")",
+      "practice.matters_proceedings: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"under the arbitration and conciliation act\")",
+      "practice.statutory_framework: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"under the bharatiya nyaya sanhita bharatiya nagarik suraksha sanhita and bharatiya sakshya adhiniyam 2023\")",
+      "practice.statutory_framework: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"under the indian contract act specific relief act and companies act\")",
+      "practice.statutory_framework: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"governed by the code of civil procedure\")",
+      "practice.statutory_framework: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"insolvency and company law matters under the insolvency and bankruptcy code\")",
+      "practice.statutory_framework: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"under the arbitration and conciliation act\")",
+      "practice.courts_jurisdiction: Already said in \"matters_proceedings\". Each field covers different ground — cut it here, or say it differently. (\"ms tanya srivastava and anmol anil kheta appear\")",
+      "practice.procedural_work: Already said in \"matters_proceedings\". Each field covers different ground — cut it here, or say it differently. (\"ms tanya srivastava and anmol anil kheta\")",
+      "practice.procedural_work: Already said in \"areas_of_practice\". Each field covers different ground — cut it here, or say it differently. (\"cheque bounce cases under the negotiable instruments act\")",
+      "practice.procedural_work: Already said in \"matters_proceedings\". Each field covers different ground — cut it here, or say it differently. (\"under the negotiable instruments act and other criminal law\")",
+      "practice.procedural_work: Already said in \"matters_proceedings\". Each field covers different ground — cut it here, or say it differently. (\"the advocates represent clients in criminal miscellaneous\")",
+      "litigation.$.roles_responsibilities.items[2].text: Party / client names may not appear without confirmed consent. (\"state\")",
+      "litigation.$.roles_responsibilities.items[3].text: Party / client names may not appear without confirmed consent. (\"state\")",
+      "litigation.roles_responsibilities: Already said in \"professional_experience\". Each field covers different ground — cut it here, or say it differently. (\"ms tanya srivastava and anmol anil kheta\")"
+    ]
+  },
+  "saved_at": "2026-12-08T06:25:43.647Z",
+  "saved_by": "sync:sahil@shadowcreativelabs.in"
+}

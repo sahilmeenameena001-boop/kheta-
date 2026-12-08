@@ -1,45 +1,69 @@
 // All copy for the site. Pages are generated from this file by scripts/build-pages.mjs.
-// Facts come from the client's template export (_legacy-export/) and its research notes only.
-// Legal procedures are written as proper nouns (Bail, Divorce, Arbitration…).
+// Source: CONTENT/inex-chambers-of-anmol-kheta-tanya-srivastava-v2.json (INEX research, verified court records,
+// as of 2026-12-07). Only blocks marked "verified" (and the inferred procedural stages) are used; empty INEX
+// blocks (working philosophy, vision, contact details…) are left out rather than invented.
+// Bar Council Rule 36: no claims of expertise, specialisation, experience or track record. Describe what the
+// work involves instead. Legal procedures are written as proper nouns (Bail, Writ Petitions, Arbitration…).
 // Contact details are still awaited from the client: leave a field empty and the site hides it.
 
 export const site = {
   firm: 'Chambers of Anmol Kheta & Tanya Srivastava',
   short: 'Kheta & Srivastava',
   name: 'Anmol Kheta & Tanya Srivastava',
-  descriptor: 'Advocates, Solicitors & Legal Consultants',
-  tagline: 'Scholarship in the service of the law.',
+  descriptor: 'Advocates',
+  tagline: 'Litigation. Arbitration. Family Courts.',
   city: 'New Delhi',
   phone: '', // e.g. '+91 98xxx xxxxx'
   email: '', // e.g. 'chambers@example.in'
   whatsapp: '', // digits only, with country code, e.g. '9198xxxxxxxx'
   address: '', // office address
+  linkedin: 'https://www.linkedin.com/in/anmol-kheta-33533843',
   url: 'https://kheta-srivastava.vercel.app',
 };
 
+// INEX overview.personal_introduction / overview.professional_identity
+export const intro =
+  'Chambers of Anmol Kheta & Tanya Srivastava represents clients across multiple forums in Delhi, including the Supreme Court of India and the Family Courts at Saket, Tis Hazari, Karkardooma, Rohini and Dwarka.';
+
+export const statement =
+  'We appear in Criminal Litigation, Supreme Court Appeals and Special Leave Petitions, Commercial Recovery, Cheque Bounce cases under the Negotiable Instruments Act, Writ Petitions, Insolvency and Arbitration: from the Magistrate’s court to the Supreme Court of India.';
+
+// The forums strip under the hero
+export const forumStrip = ['Supreme Court of India', 'High Court', 'Family Courts, Delhi', 'Central Administrative Tribunal'];
+
+// INEX practice.courts_jurisdiction, grouped into three tiers for the colonnade
 export const courts = [
   {
     tier: 'I',
-    name: 'District Courts',
-    note: 'Trials, Bail, Cheque Bounce complaints and Recovery Suits before the courts of Delhi, including Saket Court.',
+    name: 'District, Family & Magistrate Courts',
+    note: 'Family Courts at Saket, Tis Hazari, Karkardooma and Dwarka; Chief Metropolitan Magistrates at Tis Hazari and Saket; District & Sessions Courts at Rohini and Dwarka.',
   },
   {
     tier: 'II',
-    name: 'Delhi High Court',
-    note: 'Writ Petitions, Criminal Revisions, Appeals and Commercial matters on the original and appellate side.',
+    name: 'High Court & Tribunals',
+    note: 'Bail Applications, Criminal Petitions, Writ Petitions and Arbitration Petitions before the High Court, and service matters before the Central Administrative Tribunal, Delhi.',
   },
   {
     tier: 'III',
     name: 'Supreme Court of India',
-    note: 'Special Leave Petitions, Civil and Criminal Appeals, Transfer Petitions and constitutional challenges.',
+    note: 'Special Leave Petitions (Civil and Criminal), Civil and Criminal Appeals, Transfer Petitions and Writ Petitions under the Constitution of India.',
   },
 ];
 
+// INEX practice.courts_jurisdiction, in full, for the contact and about pages
+export const forums = [
+  ['Supreme Court of India', 'New Delhi'],
+  ['Family Courts, Delhi', 'Saket (South), Tis Hazari (West), Karkardooma (Shahdara and North East), Dwarka (South West)'],
+  ['Chief Metropolitan Magistrates, Delhi', 'Tis Hazari (West), Saket (South), Karkardooma (Shahdara)'],
+  ['District & Sessions Courts, Delhi', 'Rohini (North West), Dwarka (South West)'],
+  ['Central Administrative Tribunal', 'Delhi'],
+];
+
+// INEX advantage.personal_values ("expertise" dropped: flagged under Rule 36)
 export const values = [
-  { k: 'Integrity', t: 'We hold every brief to the highest ethical standard, whoever sits across the table.' },
-  { k: 'Accountability', t: 'We own the work. Deadlines, filings and hearings are kept, not explained away.' },
-  { k: 'Transparency', t: 'Plain, honest advice on where a matter stands and what it will take.' },
-  { k: 'Excellence', t: 'Research first, drafting second, argument last: nothing is left to chance.' },
+  { k: 'Integrity', t: 'Every application, petition and reply is filed on the record as it stands, and argued on the law as it is.' },
+  { k: 'Trust', t: 'You are told where your matter stands at each stage: notice, reply, status report, hearing and order.' },
+  { k: 'Discretion', t: 'Family, criminal and commercial disputes are personal. What you share with the chambers stays with the chambers.' },
 ];
 
 // The three logo directions, used as chapters of the scroll story on the home page.
@@ -47,213 +71,236 @@ export const chapters = [
   {
     mark: 'column',
     kicker: 'The column',
-    title: 'Built on first principles.',
-    text: 'An Ionic column holds up the roof without fuss. So should advice: grounded in statute and precedent, carefully researched, and strong enough to bear the weight of your matter.',
+    title: 'Grounded in statute.',
+    text: 'The work rests on the law that governs it: the Bharatiya Nyaya Sanhita and Nagarik Suraksha Sanhita, the Negotiable Instruments Act, the Constitution of India, the Arbitration and Conciliation Act, the Insolvency and Bankruptcy Code and the Code of Civil Procedure.',
   },
   {
     mark: 'seal',
     kicker: 'The seal',
-    title: 'Confidence, kept.',
-    text: 'What you tell us stays with us. Every consultation is privileged, every file is handled discreetly, and you hear about your case from us first.',
+    title: 'Integrity, trust, discretion.',
+    text: 'The three values the chambers works by. A matter is handled on its record, the client is kept informed at every stage, and what is shared in confidence stays in confidence.',
   },
   {
     mark: 'arc',
     kicker: 'The arc',
-    title: 'From the trial court to the top.',
-    text: 'A matter rarely ends where it begins. We follow it through the District Courts, the Delhi High Court and the Supreme Court of India, so the strategy never changes hands.',
+    title: 'From the Magistrate to the Supreme Court.',
+    text: 'The advocates appear before the Magistrate, Family and Sessions courts of Delhi, the High Court, the Central Administrative Tribunal and the Supreme Court of India, so a matter can be followed through every forum it reaches.',
   },
 ];
 
+// INEX litigation.roles_responsibilities: the stages every proceeding passes through
 export const process = [
-  { t: 'Confidential Consultation', d: 'We hear you out, read every paper you bring, and explain the law that applies, in confidence.' },
-  { t: 'Case Evaluation & Strategy', d: 'We test the facts from every side and settle on a strategy, with the risks and timelines set out plainly.' },
-  { t: 'Time-bound Representation', d: 'Pleadings are filed on time and hearings are attended in person. We press for dates, not adjournments.' },
-  { t: 'Resolution & After-care', d: 'Orders are followed through to Execution or compliance, and we stay on hand after the matter closes.' },
+  { t: 'Filing', d: 'The application, petition or appeal is drafted and filed before the roster or subject bench.' },
+  { t: 'Notice', d: 'Notice is secured to the State, the Additional Public Prosecutor, the complainant or the respondents.' },
+  { t: 'Replies & Status Reports', d: 'Counter-affidavits, replies and investigation status reports are received and answered.' },
+  { t: 'Arguments', d: 'The matter is argued at the hearing, within the statutory timelines where they apply.' },
+  { t: 'Orders', d: 'The order or judgment is obtained: granting or refusing relief, quashing, allowing, dismissing or disposing with directions.' },
 ];
 
 export const groups = [
   ['all', 'All'],
-  ['litigation', 'Litigation'],
-  ['commercial', 'Commercial'],
-  ['family', 'Family'],
+  ['litigation', 'Litigation & Appeals'],
+  ['commercial', 'Commercial & Arbitration'],
 ];
+
+// INEX practice.areas_of_practice, with practice.matters_proceedings, practice.procedural_work and
+// practice.statutory_framework distributed to the areas they belong to.
+const STAGES = {
+  general: ['Filing of the application or petition', 'Notice to the other side', 'Replies and status reports', 'Arguments at the hearing', 'Order or judgment'],
+  bail: ['Bail Application filed', 'Notice to the State or Additional Public Prosecutor', 'Status report from the investigation', 'Oral arguments', 'Order granting or refusing Bail'],
+  writ: ['Writ Petition filed before the roster or subject bench', 'Notice to the respondents', 'Counter-affidavits and rejoinders', 'Final hearing on legality', 'Judgment allowing, dismissing or disposing with directions'],
+  arbitration: ['Petition filed before the arbitration roster', 'Notice to the respondents', 'Replies received', 'Arguments within statutory timelines', 'Orders on appointment, interim relief or the award'],
+  quash: ['Criminal Petition filed before the roster bench', 'Notice to the State and the complainant', 'Investigation status report', 'Arguments on abuse of process', 'Order quashing the proceedings or dismissing the petition'],
+};
 
 export const practice = [
   {
-    slug: 'criminal-litigation-bail',
+    slug: 'criminal-litigation',
     group: 'litigation',
-    title: 'Criminal Litigation & Bail',
-    short: 'Regular, Anticipatory and Interim Bail, trials and criminal defence, from the Magistrate to the Supreme Court.',
+    title: 'Criminal Litigation',
+    tagline: 'Criminal Appeals. Bail Applications.',
+    short: 'Criminal Appeals, Special Leave Petitions (Criminal), Bail Applications and Quashing Petitions.',
     intro: [
-      'When liberty is at stake, the first hours matter. We move quickly on Regular, Anticipatory and Interim Bail, and prepare the defence for the trial that follows.',
-      'An accusation is stressful for the person and the family alike. We give clear advice, act promptly and keep you informed at every hearing, from the Magistrate\'s court to the Delhi High Court and the Supreme Court.',
+      'Tanya Srivastava and Anmol Kheta represent clients in Criminal Appeals, Special Leave Petitions (Criminal) and Bail Applications before the Supreme Court and the District & Sessions Judges of Delhi.',
+      'Before the High Court, the advocates appear in Bail Applications, criminal miscellaneous cases and petitions for Quashing of proceedings, including those that arise from Cheque Bounce allegations.',
     ],
     services: [
-      ['Regular Bail', 'For those already in custody, with a focused application for release.'],
-      ['Anticipatory Bail', 'Protection from arrest, sought before it happens.'],
-      ['Interim Bail', 'Temporary relief while the main application is decided.'],
-      ['Bail under Special Acts', 'Matters under the NDPS Act, POCSO, the NI Act and dowry-related offences.'],
-      ['Bail in the higher courts', 'Challenging rejections before the Delhi High Court and the Supreme Court.'],
-      ['Modification & Extension of Bail', 'Varying conditions or extending relief as circumstances change.'],
-      ['Parole', 'Applications on grounds of conduct or special circumstances.'],
-      ['Criminal Trials & Quashing', 'Defence at trial and petitions to quash proceedings without merit.'],
+      ['Bail Applications', 'Filing the application, securing notice to the State or the Additional Public Prosecutor, obtaining the status report and arguing for Bail.'],
+      ['Quashing Petitions', 'Petitions before the High Court to quash proceedings that amount to an abuse of process.'],
+      ['Criminal Miscellaneous Petitions', 'Miscellaneous applications and petitions in pending criminal proceedings.'],
+      ['Criminal Appeals', 'Appeals before the District & Sessions Judges and the Supreme Court.'],
+      ['Special Leave Petitions (Criminal)', 'Petitions before the Supreme Court against judgments and orders in criminal matters.'],
+      ['Magistrate & Sessions Proceedings', 'Appearances before the Chief Metropolitan Magistrates at Tis Hazari and Saket, and the Sessions Courts at Rohini and Dwarka.'],
     ],
-    steps: ['Urgent consultation and review of the FIR', 'Bail Application drafted and filed', 'Arguments before the court', 'Compliance with conditions and trial strategy'],
+    law: ['Bharatiya Nyaya Sanhita, 2023', 'Bharatiya Nagarik Suraksha Sanhita, 2023', 'Bharatiya Sakshya Adhiniyam, 2023'],
+    forums: ['Supreme Court of India', 'High Court', 'District & Sessions Courts, Rohini and Dwarka', 'Chief Metropolitan Magistrates, Tis Hazari and Saket'],
+    steps: STAGES.bail,
   },
   {
     slug: 'supreme-court-appeals-slp',
     group: 'litigation',
     title: 'Supreme Court Appeals & SLPs',
-    short: 'Special Leave Petitions, Civil and Criminal Appeals and Transfer Petitions before the Supreme Court of India.',
+    tagline: 'Civil Appeals. Transfer Petitions.',
+    short: 'Special Leave Petitions (Civil), Civil Appeals and Transfer Petitions before the Supreme Court of India.',
     intro: [
-      'Practice before the Supreme Court of India asks for precise drafting and a sharp point of law. We prepare Special Leave Petitions and Appeals that put the strongest question first.',
-      'We also advise on whether a challenge is worth bringing at all: a frank view at the outset saves time, money and anxiety.',
+      'The advocates appear in Special Leave Petitions (Civil), Civil Appeals and Transfer Petitions before the Supreme Court of India.',
+      'These are civil disputes that call for appellate intervention at the highest judicial level, carried up from the District & Sessions Judges and the courts below.',
     ],
     services: [
-      ['Special Leave Petitions', 'Civil and criminal SLPs against High Court judgments and orders.'],
-      ['Civil & Criminal Appeals', 'Statutory and regular appeals, through to final hearing.'],
-      ['Transfer Petitions', 'Moving a case between states where justice requires it.'],
-      ['Review & Curative Petitions', 'Where an error apparent on the face of the record must be corrected.'],
-      ['Article 32 Writ Petitions', 'Enforcement of fundamental rights before the Supreme Court.'],
-      ['Interim Relief', 'Stay and protection applications pending the main matter.'],
+      ['Special Leave Petitions (Civil)', 'Petitions seeking leave to appeal against judgments and orders in civil matters.'],
+      ['Civil Appeals', 'Appeals before the Supreme Court, through to final hearing.'],
+      ['Transfer Petitions', 'Petitions to transfer proceedings from one court to another.'],
     ],
-    steps: ['Merits review of the impugned order', 'Drafting the SLP and synopsis', 'Admission hearing', 'Final hearing and orders'],
+    law: ['Constitution of India', 'Code of Civil Procedure, 1908'],
+    forums: ['Supreme Court of India', 'District & Sessions Courts, Delhi'],
+    steps: STAGES.general,
   },
   {
     slug: 'writ-high-court',
     group: 'litigation',
-    title: 'Writ Petitions & High Court Matters',
-    short: 'Writ Petitions, Criminal Revisions and appeals before the Delhi High Court, on the original and appellate side.',
+    title: 'Writ & High Court Matters',
+    tagline: 'Writ Petitions. Constitutional Law.',
+    short: 'Writ Petitions under the Constitution of India, before the High Court and the Supreme Court.',
     intro: [
-      'Writ Petitions are a core part of our work. When a public authority acts without jurisdiction, unfairly or not at all, a writ is often the quickest route to a remedy.',
-      'We act on service matters, regulatory action, admissions, licensing and the full range of civil and criminal proceedings before the Delhi High Court.',
+      'The advocates appear in Writ Petitions (Civil) before the Supreme Court, in matters arising under the Constitution of India, including fundamental rights and constitutional challenges.',
+      'Before the High Court, Writ Petitions cover constitutional and administrative law issues that need intervention through the writ jurisdiction.',
     ],
     services: [
-      ['Writ Petitions', 'Certiorari, mandamus, prohibition and habeas corpus under Article 226.'],
-      ['Service Matters', 'Disputes of government employees, including CAT Service matters.'],
-      ['Criminal Revisions & Petitions', 'Revisions, quashing and Section 482 / 528 BNSS petitions.'],
-      ['Civil Appeals', 'First and second appeals from the trial courts.'],
-      ['Contempt Petitions', 'Securing compliance with the court\'s own orders.'],
+      ['Writ Petitions (Civil)', 'Petitions before the Supreme Court on fundamental rights and constitutional challenges.'],
+      ['High Court Writ Petitions', 'Constitutional and administrative law matters before the High Court.'],
+      ['Counter-affidavits & Hearings', 'Answering counter-affidavits and arguing the final hearing on legality.'],
     ],
-    steps: ['Cause of action and limitation reviewed', 'Petition drafted with documents', 'Notice and interim relief', 'Arguments and final judgment'],
+    law: ['Constitution of India'],
+    forums: ['Supreme Court of India', 'High Court'],
+    steps: STAGES.writ,
+  },
+  {
+    slug: 'civil-miscellaneous-litigation',
+    group: 'litigation',
+    title: 'Civil & Miscellaneous Litigation',
+    tagline: 'Original Applications. Administrative Tribunal.',
+    short: 'Original Applications and Review Petitions, including before the Central Administrative Tribunal, Delhi.',
+    intro: [
+      'The advocates appear in Original Applications and Review Petitions before the Principal Judge and the Central Administrative Tribunal, Delhi.',
+      'Before the Tribunal, the work concerns administrative and service law disputes of government employees. The civil matters are governed by the Code of Civil Procedure, the Limitation Act and the Indian Contract Act.',
+    ],
+    services: [
+      ['Original Applications', 'Service and administrative disputes before the Central Administrative Tribunal, Delhi.'],
+      ['Review Petitions', 'Seeking review of orders by the court or tribunal that passed them.'],
+      ['Civil Proceedings', 'Civil disputes before the Principal Judge.'],
+    ],
+    law: ['Code of Civil Procedure, 1908', 'Limitation Act, 1963', 'Indian Contract Act, 1872'],
+    forums: ['Central Administrative Tribunal, Delhi', 'Principal Judge, Delhi'],
+    steps: STAGES.general,
+  },
+  {
+    slug: 'commercial-recovery',
+    group: 'commercial',
+    title: 'Commercial Recovery',
+    tagline: 'Execution Applications. Contract Disputes.',
+    short: 'Execution Applications and Special Leave Petitions for the recovery of commercial debts and enforcement of contracts.',
+    intro: [
+      'The chambers handles Execution Applications and Special Leave Petitions (Civil) before the Supreme Court and the Chief Metropolitan Magistrate, South, Saket Court.',
+      'These matters arise under the Indian Contract Act, the Specific Relief Act and the Companies Act, and concern the recovery of commercial debts and the enforcement of contractual obligations.',
+    ],
+    services: [
+      ['Execution Applications', 'Enforcing decrees and awards so that a judgment becomes a recovery.'],
+      ['Recovery of Commercial Debts', 'Proceedings to recover sums due under commercial dealings.'],
+      ['Enforcement of Contracts', 'Specific performance and other relief for contractual obligations.'],
+      ['Special Leave Petitions (Civil)', 'Carrying recovery disputes to the Supreme Court where required.'],
+    ],
+    law: ['Indian Contract Act, 1872', 'Specific Relief Act, 1963', 'Companies Act, 2013'],
+    forums: ['Supreme Court of India', 'Chief Metropolitan Magistrate, South, Saket Court'],
+    steps: STAGES.general,
   },
   {
     slug: 'cheque-bounce-ni-act',
     group: 'commercial',
-    title: 'Cheque Bounce (NI Act)',
-    short: 'Complaints and defence under Section 138 of the Negotiable Instruments Act, from Legal Notice to Appeal.',
+    title: 'Cheque Bounce / NI Act',
+    tagline: 'Negotiable Instruments. Criminal Appeals.',
+    short: 'Cheque Bounce cases under the Negotiable Instruments Act, from Bail and Quashing to appeals in the Supreme Court.',
     intro: [
-      'Cheque Bounce cases are time-bound: a missed deadline can cost the claim. We act for complainants and for the accused, with the same care for the statutory timeline.',
-      'From the first Legal Notice to Compounding, Settlement or Appeal, you get a clear strategy and steady representation in the criminal courts of Delhi.',
+      'Representation includes Special Leave Petitions (Criminal) and Criminal Appeals before the Supreme Court in Cheque Bounce cases under the Negotiable Instruments Act.',
+      'Before the High Court, the advocates appear in Bail Applications and Quashing Petitions arising from Cheque Bounce allegations.',
     ],
     services: [
-      ['Legal Notice', 'Drafting the statutory demand, or a firm reply if you have received one.'],
-      ['Section 138 Complaints', 'Filing the complaint in the right court within limitation.'],
-      ['Defence of the Accused', 'Testing the debt, the notice and the presumption at trial.'],
-      ['Compounding & Settlement', 'Closing the matter on agreed terms at any stage.'],
-      ['Recovery Suits', 'Parallel civil recovery of the amount due.'],
-      ['Appeals & Revisions', 'Challenging convictions, acquittals and interim orders.'],
+      ['Special Leave Petitions (Criminal)', 'Challenges before the Supreme Court in Cheque Bounce matters.'],
+      ['Criminal Appeals', 'Appeals against convictions and acquittals under the NI Act.'],
+      ['Bail Applications', 'Bail in Cheque Bounce cases before the High Court.'],
+      ['Quashing Petitions', 'Petitions to quash Cheque Bounce proceedings before the High Court.'],
     ],
-    steps: ['Cheque dishonoured, memo received', 'Legal Notice within 30 days', 'Complaint filed after 15 days of non-payment', 'Trial, Compounding or Appeal'],
+    law: ['Negotiable Instruments Act, 1881', 'Bharatiya Nagarik Suraksha Sanhita, 2023', 'Code of Criminal Procedure, 1973'],
+    forums: ['Supreme Court of India', 'High Court'],
+    steps: STAGES.quash,
   },
   {
-    slug: 'commercial-civil-recovery',
+    slug: 'insolvency-company-law',
     group: 'commercial',
-    title: 'Commercial & Civil Recovery',
-    short: 'Recovery Suits, Summary Suits, Injunctions, Property Disputes and contract claims.',
+    title: 'Insolvency & Company Law',
+    tagline: 'Insolvency Appeals. Company Law.',
+    short: 'Civil Appeals before the Supreme Court in insolvency and company law matters.',
     intro: [
-      'Commercial and civil recovery is a particular focus of the chambers. We help businesses and individuals recover what they are owed, and defend claims that should not succeed.',
-      'Our civil work also covers Property Disputes, Injunctions, contract claims and the drafting that keeps disputes from arising in the first place.',
+      'The chambers handles Civil Appeals before the Supreme Court involving insolvency and company law matters.',
+      'These arise under the Insolvency and Bankruptcy Code, 2016, the Companies Act and the Code of Civil Procedure.',
     ],
     services: [
-      ['Recovery & Summary Suits', 'Order XXXVII suits and regular Recovery Suits for money due.'],
-      ['Commercial Suits', 'Claims before the Commercial Courts, with pre-institution Mediation.'],
-      ['Injunctions', 'Temporary and permanent Injunctions to protect property and rights.'],
-      ['Property Disputes', 'Partition, possession, declaration and tenancy matters.'],
-      ['Contract Drafting & Disputes', 'Agreements, deeds, MOUs and the disputes that arise from them.'],
-      ['Wills & Probate', 'Drafting Wills, Probate and challenges to Wills.'],
-      ['Debt Recovery Tribunal', 'Proceedings before the DRT and appeals.'],
+      ['Insolvency Appeals', 'Civil Appeals before the Supreme Court under the Insolvency and Bankruptcy Code.'],
+      ['Company Law Matters', 'Disputes under the Companies Act, 2013.'],
     ],
-    steps: ['Claim and documents reviewed', 'Legal Notice and Mediation', 'Suit filed and evidence led', 'Decree and Execution'],
+    law: ['Insolvency and Bankruptcy Code, 2016', 'Companies Act, 2013', 'Code of Civil Procedure, 1908'],
+    forums: ['Supreme Court of India'],
+    steps: STAGES.general,
   },
   {
-    slug: 'arbitration-execution',
+    slug: 'arbitration',
     group: 'commercial',
-    title: 'Arbitration & Execution',
-    short: 'Arbitral proceedings, Section 9 and 34 petitions, and the Execution of Decrees and awards.',
+    title: 'Arbitration',
+    tagline: 'Arbitration Appeals. Civil Proceedings.',
+    short: 'Arbitration Petitions before the High Court and appeals in the Supreme Court on the enforcement and challenge of awards.',
     intro: [
-      'A decree or an award is only worth what you can enforce. We take Arbitration from the notice of invocation to the award, and follow it through to Execution.',
-      'We also act in court on interim measures, challenges to awards and the Execution of Decrees, so that a win on paper becomes a recovery in fact.',
+      'Representation in Civil Appeals before the Supreme Court on matters under the Arbitration and Conciliation Act, involving the enforcement and challenge of arbitral awards.',
+      'Before the High Court, the advocates handle Arbitration Petitions and related applications: appointments, interim relief and awards.',
     ],
     services: [
-      ['Arbitral Proceedings', 'Pleadings, evidence and arguments before arbitral tribunals.'],
-      ['Section 9 Petitions', 'Interim measures before, during or after Arbitration.'],
-      ['Section 11 Petitions', 'Appointment of arbitrators where the other side will not agree.'],
-      ['Section 34 Challenges', 'Setting aside, or defending, an arbitral award.'],
-      ['Execution of Decrees & Awards', 'Attachment, sale and recovery under Order XXI CPC.'],
+      ['Arbitration Petitions', 'Petitions filed before the arbitration roster of the High Court.'],
+      ['Appointment of Arbitrators', 'Applications for the appointment of the tribunal.'],
+      ['Interim Relief', 'Applications for interim measures in aid of Arbitration.'],
+      ['Enforcement & Challenge of Awards', 'Civil Appeals before the Supreme Court on arbitral awards.'],
     ],
-    steps: ['Agreement and dispute reviewed', 'Invocation and tribunal constituted', 'Hearing and award', 'Execution and recovery'],
-  },
-  {
-    slug: 'insolvency-ibc',
-    group: 'commercial',
-    title: 'Insolvency (IBC)',
-    short: 'Applications by operational and financial creditors, and defence of corporate debtors, under the Insolvency and Bankruptcy Code.',
-    intro: [
-      'The Insolvency and Bankruptcy Code has changed how debts are recovered and how companies are rescued. We advise creditors and corporate debtors on where they stand, and act for them before the adjudicating authority.',
-      'We look first at whether Insolvency is the right tool for the dispute. Sometimes a Recovery Suit or Arbitration serves the client better.',
-    ],
-    services: [
-      ['Section 9 Applications', 'Operational creditors, starting with the demand notice.'],
-      ['Section 7 Applications', 'Financial creditors seeking to initiate the CIRP.'],
-      ['Defence of Corporate Debtors', 'Pre-existing disputes, settlement and withdrawal.'],
-      ['Claims in the CIRP', 'Filing and pursuing claims before the resolution professional.'],
-    ],
-    steps: ['Debt and default assessed', 'Demand notice or application', 'Admission hearing', 'Resolution or settlement'],
-  },
-  {
-    slug: 'matrimonial-family',
-    group: 'family',
-    title: 'Matrimonial & Family Disputes',
-    short: 'Divorce, Child Custody, Maintenance, Domestic Violence and family property, handled with discretion.',
-    intro: [
-      'Family disputes are among the hardest things a person goes through. We bring calm, confidential advice, and firm representation when it is needed.',
-      'We act in Contested and Mutual Divorce, Child Custody, Maintenance and Domestic Violence matters before the Family Courts of Delhi, and encourage Mediation wherever it can work.',
-    ],
-    services: [
-      ['Contested Divorce', 'Under the Hindu Marriage Act, 1955, the Special Marriage Act, 1954 and other personal laws.'],
-      ['Mutual Divorce', 'Joint petition, settlement terms and both motions, including for NRI clients.'],
-      ['Child Custody & Visitation', 'Arrangements built around the welfare of the child.'],
-      ['Maintenance & Alimony', 'Interim and permanent Maintenance, including under Section 144 BNSS.'],
-      ['Domestic Violence', 'Protection, residence and monetary orders under the 2005 Act, and their enforcement.'],
-      ['Restitution of Conjugal Rights', 'Petitions under Section 9 of the Hindu Marriage Act.'],
-      ['Annulment & Judicial Separation', 'Where a marriage is void, voidable or needs a formal pause.'],
-      ['Marriage Registration & Adoption', 'Registration of Marriages and legal adoption procedures.'],
-    ],
-    steps: ['Confidential consultation', 'Petition or reply filed', 'Mediation and counselling', 'Hearings, orders and enforcement'],
+    law: ['Arbitration and Conciliation Act, 1996', 'Code of Civil Procedure, 1908'],
+    forums: ['Supreme Court of India', 'High Court'],
+    steps: STAGES.arbitration,
   },
 ];
 
+// INEX identity.firm_advocates, approach.academic_journey, overview.background, contact.linkedin_profile
 export const counsel = [
-  {
-    name: 'Anmol Kheta',
-    initials: 'AK',
-    role: 'Advocate',
-    focus: 'Litigation before the courts of Delhi',
-  },
   {
     name: 'Tanya Srivastava',
     initials: 'TS',
     role: 'Advocate',
-    focus: 'Writ Petitions and Commercial Recovery',
+    notes: ['Enrolled 2017, Bar Council of Delhi (D/5404/2017)', 'Diploma in Corporate Law, ILS Law College (2015)', 'Diploma in Intellectual Property Law, Symbiosis Law School, Pune (2014)'],
+  },
+  {
+    name: 'Anmol Anil Kheta',
+    initials: 'AK',
+    role: 'Advocate',
+    notes: ['Appears before the Supreme Court of India and the courts of Delhi'],
+    link: ['LinkedIn', 'https://www.linkedin.com/in/anmol-kheta-33533843'],
   },
 ];
 
+export const about = [
+  'Chambers of Anmol Kheta & Tanya Srivastava was founded by Ms. Tanya Srivastava and Anmol Anil Kheta, who earlier worked as associates in several law chambers on criminal, civil and arbitration matters.',
+  'The practice covers Criminal Litigation, Supreme Court Appeals and Special Leave Petitions, Commercial Recovery, civil and miscellaneous litigation, Cheque Bounce cases under the Negotiable Instruments Act, Writ Petitions, Insolvency and company law, and Arbitration.',
+  'The advocates appear before the Supreme Court of India, the High Court, the Family Courts and Chief Metropolitan Magistrates at Saket, Tis Hazari and Karkardooma, the District & Sessions Courts at Rohini and Dwarka, and the Central Administrative Tribunal, Delhi.',
+];
+
 export const faqs = [
-  ['Where do you appear?', 'We appear before the District Courts of Delhi, including Saket Court, the Delhi High Court and the Supreme Court of India.'],
-  ['Is my first conversation confidential?', 'Yes. Everything you share in a consultation is privileged and stays within the chambers, whether or not you go on to instruct us.'],
-  ['What should I bring to a consultation?', 'Any notice, FIR, order, agreement or correspondence connected with the matter. If you are unsure, bring everything: we will sort it.'],
-  ['Do you take urgent matters?', 'Yes. Bail, Injunctions and interim relief often cannot wait, and we arrange urgent hearings where the law allows.'],
+  ['Where do the advocates appear?', 'Before the Supreme Court of India, the High Court, the Family Courts and Chief Metropolitan Magistrates at Saket, Tis Hazari and Karkardooma, the District & Sessions Courts at Rohini and Dwarka, and the Central Administrative Tribunal, Delhi.'],
+  ['What kinds of matters does the chambers take?', 'Criminal Litigation and Bail, Supreme Court Appeals and Special Leave Petitions, Writ Petitions, civil and service matters, Commercial Recovery, Cheque Bounce cases, Insolvency and company law, and Arbitration.'],
+  ['Which laws does the work involve?', 'Among others, the Bharatiya Nyaya Sanhita, the Bharatiya Nagarik Suraksha Sanhita, the Negotiable Instruments Act, the Constitution of India, the Arbitration and Conciliation Act, the Insolvency and Bankruptcy Code, the Indian Contract Act and the Code of Civil Procedure.'],
+  ['Is a first conversation confidential?', 'Yes. Discretion is one of the values the chambers works by. What you share stays within the chambers, whether or not you go on to instruct the advocates.'],
 ];
 
 export const disclaimer = [

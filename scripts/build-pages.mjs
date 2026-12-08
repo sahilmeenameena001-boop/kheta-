@@ -1,8 +1,8 @@
 // Generates every HTML page from src/content.mjs and writes pages.json for Vite.
 // Run with `npm run pages` (also runs automatically before `npm run dev` and `npm run build`).
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { site, courts, values, chapters, process, groups, practice, counsel, faqs, disclaimer } from '../src/content.mjs';
+import { site, intro, statement, forumStrip, courts, forums, values, chapters, process, groups, practice, counsel, about, faqs, disclaimer } from '../src/content.mjs';
 import { COLUMN_DISC, COLUMN_SHADOW, SEAL_SQUARE, SEAL_AT, ARC, ARC_AT, NAME, NAME_VIEWBOX, CHAMBERS, CHAMBERS_VIEWBOX } from '../src/marks.js';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -122,7 +122,7 @@ function footer() {
   <div class="wrap cta-inner">
     ${mark('seal', 'cta-mark', ' data-cycle="slow"')}
     ${title('h2', 'Speak to the <em>chambers.</em>', 'cta-title')}
-    <p class="cta-text" data-reveal>Tell us what has happened and what you need. A first conversation is confidential, and we will tell you plainly whether we can help.</p>
+    <p class="cta-text" data-reveal>Tell us what has happened. Discretion is one of the values the chambers works by: a first conversation stays within the chambers.</p>
     <div class="cta-actions" data-reveal>${btn('/contact/', 'Request a consultation', 'brass')}</div>
   </div>
 </section>
@@ -140,7 +140,7 @@ function footer() {
       </nav>
       <div class="footer-nav">
         <p class="fn-h">Courts</p>
-        ${courts.map((c) => `<span>${esc(c.name)}</span>`).join('')}
+        ${forums.map(([n]) => `<span>${esc(n)}</span>`).join('')}
         ${contactLines() ? `<p class="fn-h fn-gap">Contact</p>${contactLines()}` : `<span class="fn-gap">${esc(site.city)}</span>`}
       </div>
     </div>
@@ -184,6 +184,7 @@ const practiceCard = (p, i) => `
   <span class="pc-n">${pad(i + 1)}</span>
   <span class="pc-group">${groups.find(([k]) => k === p.group)[1]}</span>
   <h3 class="pc-title">${esc(p.title)}</h3>
+  <p class="pc-tag">${esc(p.tagline)}</p>
   <p class="pc-text">${esc(p.short)}</p>
   <span class="pc-more">${roll('Read more')}${arrow}</span>
   <span class="pc-flutes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -278,7 +279,8 @@ const counselSection = () => `
         <div class="adv-text">
           <h3>${esc(c.name)}</h3>
           <p class="adv-role">${esc(c.role)}</p>
-          <p class="adv-focus">${esc(c.focus)}</p>
+          <ul class="adv-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+          ${c.link ? `<a class="adv-link" href="${c.link[1]}" target="_blank" rel="noopener">${roll(c.link[0])}${arrow}</a>` : ''}
         </div>
       </article>`,
         )
@@ -320,6 +322,19 @@ const pageHero = (kicker, h1, lede, crumbs = []) => `
   ${mark('column', 'phero-mark', ' data-cycle="slow"')}
 </section>`;
 
+const forumList = () => `
+<section class="forums">
+  <div class="wrap forums-grid">
+    <div>
+      ${eyebrow('Where we appear', '')}
+      ${title('h2', 'Courts & <em>jurisdiction.</em>')}
+    </div>
+    <dl class="info-list" data-reveal>
+      ${forums.map(([n, w]) => `<div><dt>${esc(n)}</dt><dd>${esc(w)}</dd></div>`).join('')}
+    </dl>
+  </div>
+</section>`;
+
 /* ---------- pages ---------- */
 const pages = [];
 const add = (path, meta, body) => pages.push({ path, html: page({ ...meta, path }, body) });
@@ -329,7 +344,7 @@ add(
   {
     id: 'home',
     title: `${site.firm} | ${site.descriptor}, ${site.city}`,
-    description: `${site.firm}: advocates in ${site.city} practising before the District Courts, the Delhi High Court and the Supreme Court of India.`,
+    description: `${site.firm}: advocates in ${site.city} practising before the Supreme Court of India, the High Court, the Family and Magistrate courts of Delhi and the Central Administrative Tribunal.`,
   },
   `
 <section class="hero" data-theme="dark">
@@ -337,15 +352,15 @@ add(
   <div class="hero-vignette" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <p class="hero-kicker" data-hero-item><span class="hk-line"></span>${esc(site.descriptor)} · ${esc(site.city)}</p>
-    <h1 class="hero-title" data-hero-title>Scholarship <em>in the service</em> of the law.</h1>
+    <h1 class="hero-title" data-hero-title>Litigation. Arbitration. <em>Family Courts.</em></h1>
     <div class="hero-foot">
-      <p class="hero-lede" data-hero-item>${esc(site.firm)}. Careful research, precise drafting and steady advocacy, from the District Courts to the Supreme Court of India.</p>
+      <p class="hero-lede" data-hero-item>${esc(intro)}</p>
       <div class="hero-actions" data-hero-item>${btn('/contact/', 'Request a consultation', 'brass')}${btn('/practice/', 'Practice areas', 'ghost')}</div>
     </div>
   </div>
   <div class="hero-mark-wrap" data-hero-mark>${mark('column', 'hero-mark')}</div>
   <div class="hero-courts" data-hero-item>
-    ${courts.map((c) => `<span>${esc(c.name)}</span>`).join('<i aria-hidden="true"></i>')}
+    ${forumStrip.map((c) => `<span>${esc(c)}</span>`).join('<i aria-hidden="true"></i>')}
   </div>
   <a class="scroll-cue" href="#statement" aria-label="Scroll to content"><span></span></a>
 </section>
@@ -364,7 +379,7 @@ add(
 <section class="statement" id="statement">
   <div class="wrap">
     ${eyebrow('The chambers', 'I')}
-    <p class="statement-text" data-words>We are a chambers of advocates in ${esc(site.city)}. We act in criminal, civil, commercial and family matters, and we take each one personally: researched to the last precedent, drafted with care, and argued by the advocates you first met.</p>
+    <p class="statement-text" data-words>${esc(statement)}</p>
     <div class="statement-foot" data-reveal>${btn('/about/', 'About the chambers', 'line')}</div>
   </div>
 </section>
@@ -408,18 +423,16 @@ add(
   '/about/',
   { id: 'about', title: `About | ${site.firm}`, description: `About the ${site.firm}, ${site.descriptor.toLowerCase()} in ${site.city}.` },
   `
-${pageHero('About the chambers', 'Where truth <em>meets justice.</em>', 'A single window for advocacy, legal consultancy and strategic advice, from the first notice to the final appeal.', [[null, 'About']])}
+${pageHero('About the chambers', 'Litigation. Appeals. <em>Arbitration.</em>', esc(intro), [[null, 'About']])}
 
 <section class="about-intro">
   <div class="wrap about-grid">
     <div>
       ${eyebrow('Who we are', 'I')}
-      ${title('h2', 'A chambers built on <em>scholarship.</em>')}
+      ${title('h2', 'Two advocates, <em>one chambers.</em>')}
     </div>
     <div class="prose" data-reveal>
-      <p>The ${esc(site.firm)} is a practice of advocates in ${esc(site.city)}. We offer advocacy, legal consultancy and strategic advice across criminal, civil, commercial and family law.</p>
-      <p>Our work is grounded in research. Writ Petitions and Commercial Recovery are at the centre of the practice, and we appear before the District Courts of Delhi, including Saket Court, the Delhi High Court and the Supreme Court of India.</p>
-      <p>We see ourselves not just as lawyers but as partners in our clients' legal journey: offering guidance, foresight and a steady hand from beginning to end.</p>
+      ${about.map((t) => `<p>${esc(t)}</p>`).join('')}
     </div>
   </div>
 </section>
@@ -428,7 +441,7 @@ ${pageHero('About the chambers', 'Where truth <em>meets justice.</em>', 'A singl
   <div class="wrap">
     <div class="sec-head">
       ${eyebrow('Philosophy', 'II')}
-      ${title('h2', 'Four things we <em>will not compromise.</em>')}
+      ${title('h2', 'Integrity, trust, <em>discretion.</em>')}
     </div>
     <div class="values-grid">
       ${values
@@ -447,6 +460,7 @@ ${pageHero('About the chambers', 'Where truth <em>meets justice.</em>', 'A singl
 
 ${counselSection()}
 ${colonnade()}
+${forumList()}
 ${processSection()}`,
 );
 
@@ -454,7 +468,7 @@ add(
   '/practice/',
   { id: 'practice', title: `Practice areas | ${site.firm}`, description: `Practice areas of the ${site.firm}: ${practice.map((p) => p.title).join(', ')}.` },
   `
-${pageHero('Practice areas', 'What we <em>do.</em>', 'Criminal, civil, commercial and family matters, before every tier of the courts in Delhi.', [[null, 'Practice']])}
+${pageHero('Practice areas', 'What we <em>do.</em>', 'Criminal, civil and commercial matters, from the Magistrate’s court to the Supreme Court of India.', [[null, 'Practice']])}
 ${practiceGrid(false)}
 ${faqSection()}`,
 );
@@ -465,22 +479,24 @@ practice.forEach((p, i) => {
     `/practice/${p.slug}/`,
     { id: 'practice-detail', title: `${p.title} | ${site.firm}`, description: p.short },
     `
-${pageHero(`Practice · ${pad(i + 1)}`, esc(p.title), esc(p.short), [['/practice/', 'Practice'], [null, p.title]])}
+${pageHero(`Practice · ${pad(i + 1)} · ${p.tagline}`, esc(p.title), esc(p.short), [['/practice/', 'Practice'], [null, p.title]])}
 
 <section class="detail">
   <div class="wrap detail-grid">
     <aside class="detail-aside">
       <div class="aside-card" data-reveal>
         ${mark('seal', 'aside-mark', ' data-cycle="slow"')}
-        <p class="aside-h">In this practice</p>
-        <ol>${p.services.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ol>
+        <p class="aside-h">Forums</p>
+        <ul>${p.forums.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="aside-h">Statutes</p>
+        <ul>${p.law.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         ${btn('/contact/', 'Discuss your matter', 'solid')}
       </div>
     </aside>
     <div class="detail-main">
       <div class="prose lead" data-reveal>${p.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
       ${eyebrow('Services', 'I')}
-      ${title('h2', 'How we <em>help.</em>')}
+      ${title('h2', 'Matters & <em>proceedings.</em>')}
       <div class="svc-list">
         ${p.services
           .map(
@@ -494,7 +510,7 @@ ${pageHero(`Practice · ${pad(i + 1)}`, esc(p.title), esc(p.short), [['/practice
           .join('')}
       </div>
       ${eyebrow('Procedure', 'II')}
-      ${title('h2', 'How it <em>unfolds.</em>')}
+      ${title('h2', 'How a matter <em>moves.</em>')}
       <ol class="timeline" data-timeline>
         <svg class="tl-line" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0V100"/></svg>
         ${p.steps.map((s, j) => `<li data-reveal><span class="tl-dot">${ROMAN[j]}</span><p>${esc(s)}</p></li>`).join('')}
@@ -528,8 +544,8 @@ ${pageHero('Contact', 'Request a <em>consultation.</em>', 'Tell us briefly what 
         ${site.phone ? `<div><dt>Telephone</dt><dd><a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a></dd></div>` : ''}
         ${site.email ? `<div><dt>Email</dt><dd><a href="mailto:${site.email}">${esc(site.email)}</a></dd></div>` : ''}
         ${site.address ? `<div><dt>Office</dt><dd>${esc(site.address)}</dd></div>` : ''}
-        <div><dt>Courts</dt><dd>${courts.map((c) => esc(c.name)).join('<br>')}</dd></div>
-        <div><dt>Hours</dt><dd>Monday to Saturday, by appointment</dd></div>
+${forums.map(([n, w]) => `        <div><dt>${esc(n)}</dt><dd>${esc(w)}</dd></div>`).join('')}
+        <div><dt>LinkedIn</dt><dd><a href="${site.linkedin}" target="_blank" rel="noopener">Anmol Anil Kheta</a></dd></div>
       </dl>
     </div>
     <form class="form" data-form novalidate>
@@ -561,6 +577,8 @@ pages.push({
 });
 
 /* ---------- write ---------- */
+// practice/ holds generated pages only: clear it so renamed or removed practice areas leave nothing behind.
+rmSync(join(ROOT, 'practice'), { recursive: true, force: true });
 const entries = [];
 for (const { path, html } of pages) {
   const file = path.endsWith('.html') ? path.slice(1) : join(path.slice(1), 'index.html');
