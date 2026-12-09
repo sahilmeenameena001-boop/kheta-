@@ -13,9 +13,9 @@ export const site = {
   descriptor: 'Advocates',
   tagline: 'Litigation. Arbitration. Family Courts.',
   city: 'New Delhi',
-  phone: '', // e.g. '+91 98xxx xxxxx'
+  phone: '+91 90962 34666',
   email: '', // e.g. 'chambers@example.in'
-  whatsapp: '', // digits only, with country code, e.g. '9198xxxxxxxx'
+  whatsapp: '919096234666', // same number; the contact form opens WhatsApp with the enquiry
   address: '', // office address
   linkedin: 'https://www.linkedin.com/in/anmol-kheta-33533843',
   url: 'https://kheta-srivastava.vercel.app',
