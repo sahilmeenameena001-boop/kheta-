@@ -2259,3 +2259,182 @@ main,
     margin: clamp(16px, 3vh, 40px) 0 12px;
   }
 }
+
+/* ---------- statement: photos, seal badge and forums ---------- */
+.statement {
+  position: relative;
+  overflow: hidden;
+}
+.st-watermark {
+  position: absolute;
+  left: 0;
+  bottom: clamp(20px, 4vw, 60px);
+  white-space: nowrap;
+  font: 400 clamp(120px, 17vw, 300px) / 0.8 var(--serif);
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(168, 138, 99, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+.st-watermark em {
+  font-style: italic;
+}
+.st-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: center;
+}
+.st-visual {
+  position: relative;
+  padding: 0 14% 22% 0;
+}
+.st-frame {
+  position: absolute;
+  inset: -22px 18% 30% -22px;
+  border: 1px solid var(--brass);
+  opacity: 0.55;
+}
+.st-ph {
+  position: relative;
+}
+.st-ph-1 {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  box-shadow: 0 30px 60px -20px rgba(13, 22, 40, 0.45);
+  border: 8px solid var(--paper);
+}
+.st-ph figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 16px;
+  color: var(--cream);
+  text-shadow: 0 1px 12px rgba(13, 22, 40, 0.8);
+}
+.st-ph-1 figcaption {
+  font-size: 14px;
+}
+.st-badge {
+  position: absolute;
+  left: -6%;
+  bottom: 6%;
+  width: clamp(110px, 11vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--navy);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 20px 40px -18px rgba(13, 22, 40, 0.6);
+  z-index: 2;
+}
+.st-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.st-ring text {
+  font: 500 15px var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  fill: var(--brass-hi);
+}
+.st-seal {
+  width: 38%;
+  --mk-ink: var(--cream);
+  --mk-knock: var(--navy);
+}
+.statement .statement-text {
+  font-size: clamp(26px, 2.75vw, 46px);
+  line-height: 1.22;
+}
+.statement-text em {
+  font-style: italic;
+  color: var(--brass);
+}
+.st-forums {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.st-forums li {
+  position: relative;
+  padding-top: 18px;
+}
+.sf-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--brass);
+  transform-origin: left;
+}
+.sf-n {
+  display: block;
+  font: italic 400 30px/1 var(--serif);
+  color: var(--brass);
+}
+.sf-t {
+  display: block;
+  margin-top: 10px;
+  font: 500 11px/1.5 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.statement .statement-foot {
+  margin-top: 40px;
+}
+@media (max-width: 1000px) {
+  .st-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-visual {
+    max-width: 520px;
+  }
+}
+@media (max-width: 760px) {
+  .st-badge {
+    left: auto;
+    right: -2%;
+    bottom: auto;
+    top: -6%;
+    width: 96px;
+  }
+  .st-ring text {
+    font-size: 17px;
+  }
+  .st-forums {
+    gap: 14px;
+  }
+  .sf-t {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .st-frame {
+    inset: -12px 18% 30% -12px;
+  }
+}
+.st-ph .ap-img {
+  position: relative;
+}
+.st-ph .ap-img::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(to top, rgba(13, 22, 40, 0.75), transparent);
+  pointer-events: none;
+}
+.st-ph figcaption {
+  z-index: 1;
+}

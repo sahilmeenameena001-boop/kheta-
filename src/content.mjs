@@ -26,7 +26,8 @@ export const intro =
   'Chambers of Anmol Kheta & Tanya Srivastava represents clients before the Supreme Court of India, the High Court and the District Courts in Delhi.';
 
 export const statement =
-  'We appear in Criminal Litigation, Supreme Court Appeals and Special Leave Petitions, Commercial Recovery, Cheque Bounce cases under the Negotiable Instruments Act, Writ Petitions, Insolvency and Arbitration: from the District Courts to the Supreme Court of India.';
+  // *starred* phrases are set in brass italic
+  'We appear in *Criminal Litigation*, *Supreme Court Appeals* and *Special Leave Petitions*, *Commercial Recovery*, *Cheque Bounce* cases, *Writ Petitions*, *Insolvency* and *Arbitration*: from the District Courts to the Supreme Court of India.';
 
 // The forums strip under the hero
 export const forumStrip = ['Supreme Court of India', 'High Court', 'District Courts'];

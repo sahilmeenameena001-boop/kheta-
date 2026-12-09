@@ -343,6 +343,16 @@ function statement() {
   if (!el) return;
   const split = SplitText.create(el, { type: 'words', wordsClass: 'word' });
   gsap.to(split.words, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  const sec = el.closest('.statement');
+  // forum rules draw in, one tier after another
+  $$('.sf-line', sec).forEach((l, i) =>
+    gsap.from(l, { scaleX: 0, duration: 1.4, delay: i * 0.15, ease: 'expo.out', scrollTrigger: { trigger: l, start: 'top 90%' } }),
+  );
+  if (reduced) return;
+  const st = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+  gsap.to('[data-st-ring]', { rotate: 220, ease: 'none', scrollTrigger: st });
+  gsap.fromTo('[data-st-water]', { xPercent: 8 }, { xPercent: -22, ease: 'none', scrollTrigger: st });
+  if (desktop()) gsap.from('[data-st-frame]', { x: -40, y: 40, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%' } });
 }
 
 /* ---------- story: the logo morphs through its three directions ---------- */

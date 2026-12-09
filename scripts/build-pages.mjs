@@ -421,10 +421,29 @@ add(
 </section>
 
 <section class="statement" id="statement">
-  <div class="wrap">
-    ${eyebrow('The chambers', 'I')}
-    <p class="statement-text" data-words>${esc(statement)}</p>
-    <div class="statement-foot" data-reveal>${btn('/about/', 'About the chambers', 'line')}</div>
+  <div class="st-watermark" aria-hidden="true" data-st-water>Kheta <em>&amp;</em> Srivastava</div>
+  <div class="wrap st-grid">
+    <div class="st-visual">
+      <span class="st-frame" aria-hidden="true" data-st-frame></span>
+      ${counsel
+        .map(
+          (c, i) =>
+            `<figure class="ap st-ph st-ph-${i}" data-parallax="${i ? 16 : -6}"><div class="ap-img"><img src="/images/${c.office}.webp" alt="${esc(c.name)} in chambers" width="900" height="1125" loading="lazy" decoding="async"></div><figcaption>${esc(c.name)}</figcaption></figure>`,
+        )
+        .join('')}
+      <div class="st-badge" aria-hidden="true">
+        <svg class="st-ring" viewBox="0 0 200 200" data-st-ring><defs><path id="st-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#st-circ" textLength="500">Chambers · Kheta &amp; Srivastava · New Delhi ·</textPath></text></svg>
+        ${mark('seal', 'st-seal', ' data-cycle="slow"')}
+      </div>
+    </div>
+    <div class="st-copy">
+      ${eyebrow('The chambers', 'I')}
+      <p class="statement-text" data-words>${esc(statement).replace(/\*(.+?)\*/g, '<em>$1</em>')}</p>
+      <ol class="st-forums">
+        ${forumStrip.map((c, i) => `<li data-reveal><span class="sf-n">${ROMAN[2 - i]}</span><span class="sf-t">${esc(c)}</span><span class="sf-line" aria-hidden="true"></span></li>`).join('')}
+      </ol>
+      <div class="statement-foot" data-reveal>${btn('/about/', 'About the chambers', 'line')}</div>
+    </div>
   </div>
 </section>
 
