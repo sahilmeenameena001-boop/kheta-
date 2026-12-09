@@ -202,6 +202,7 @@ function footer() {
     <div class="footer-bottom">
       <p>© ${YEAR} ${esc(site.firm)}</p>
       <p class="footer-note">This website is for information only and is not advertising or solicitation, as required by the Bar Council of India. Nothing here is legal advice. <button type="button" class="link-btn" data-disclaimer-open>Read the disclaimer</button></p>
+      <p class="footer-note footer-credit">The advocates' robed portraits are composites. Background: <a href="https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_01.jpg" target="_blank" rel="noopener">Supreme Court of India</a> by Subhashish Panigrahi, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped and converted to black and white.</p>
       <button type="button" class="to-top" data-to-top aria-label="Back to top">${arrow}</button>
     </div>
   </div>
