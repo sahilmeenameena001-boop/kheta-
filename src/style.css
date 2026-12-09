@@ -2188,3 +2188,74 @@ main,
     margin-top: 40px;
   }
 }
+
+/* ---------- contact tile in the practice grid ---------- */
+.pc-cta {
+  background: var(--navy);
+  color: var(--cream);
+  justify-content: flex-end;
+}
+.pc-cta::before {
+  background: var(--brass);
+}
+.pc-cta:hover {
+  color: var(--ink);
+}
+.pc-cta .pc-title em {
+  font-style: italic;
+  color: var(--brass-hi);
+}
+.pc-cta:hover .pc-title em,
+.pc-cta:hover .pc-more {
+  color: var(--ink);
+}
+.pc-cta-mark {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  width: 46px;
+  --mk-ink: var(--cream);
+  --mk-knock: var(--navy);
+}
+.pc-cta .pc-text {
+  max-width: 460px;
+}
+
+/* ---------- hero headline stays clear of the mark ---------- */
+@media (min-width: 761px) {
+  .hero-title {
+    font-size: clamp(54px, 8.2vw, 140px);
+    max-width: calc(100% - clamp(150px, 19vw, 290px));
+  }
+}
+
+/* ---------- process: the pinned panel always fits the screen ---------- */
+@media (min-width: 761px) {
+  .process-pin {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--header) * 0.6) 0 4vh;
+  }
+  .process-head {
+    margin-bottom: clamp(24px, 5vh, 70px);
+  }
+  .process-head .title {
+    font-size: clamp(36px, min(5.2vw, 8vh), 84px);
+  }
+  .process-bar {
+    margin-top: clamp(18px, 4vh, 46px);
+  }
+  .step {
+    min-height: 0;
+    height: clamp(240px, 46vh, 380px);
+    padding: clamp(22px, 4vh, 40px) 36px;
+  }
+  .step .step-n {
+    font-size: clamp(54px, 10vh, 120px);
+  }
+  .step h3 {
+    margin: clamp(16px, 3vh, 40px) 0 12px;
+  }
+}

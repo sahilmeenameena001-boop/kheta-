@@ -43,6 +43,42 @@ const NAV = [
   ['/contact/', 'Contact'],
 ];
 
+
+/* ---------- legal procedures are written as proper nouns ---------- */
+// Longest phrases first, so "Special Leave Petitions (Criminal)" wins over "Special Leave Petitions".
+const PROCEDURES = [
+  'criminal miscellaneous petitions', 'criminal miscellaneous cases', 'criminal miscellaneous matters', 'criminal miscellaneous applications',
+  'special leave petitions', 'special leave petition', 'transfer petitions', 'transfer petition', 'review petitions', 'review petition',
+  'writ petitions', 'writ petition', 'quashing petitions', 'quashing petition', 'criminal petitions', 'criminal petition',
+  'arbitration petitions', 'arbitration petition', 'arbitration proceedings', 'arbitral proceedings', 'execution applications', 'execution application',
+  'bail applications', 'bail application', 'anticipatory bail', 'regular bail', 'interim bail', 'interim relief', 'original applications', 'original application',
+  'criminal appeals', 'criminal appeal', 'civil appeals', 'civil appeal', 'insolvency appeals', 'arbitration appeals',
+  'criminal trials', 'criminal trial', 'criminal litigation', 'civil litigation', 'miscellaneous litigation', 'civil proceedings', 'commercial recovery',
+  'recovery of commercial debts', 'enforcement of contracts', 'enforcement of contractual obligations', 'specific performance',
+  'appointment of arbitrators', 'enforcement and challenge of arbitral awards', 'enforcement and challenge of awards',
+  'counter-affidavits', 'counter-affidavit', 'rejoinders', 'status reports', 'status report', 'final hearing', 'oral arguments',
+  'cheque bounce', 'insolvency', 'company law', 'arbitration', 'execution', 'quashing', 'bail', 'service matters', 'matrimonial disputes',
+  'parole', 'mediation', 'divorce', 'maintenance', 'child custody', 'domestic violence', 'legal notice', 'injunctions', 'recovery suits',
+].sort((a, b) => b.length - a.length);
+const SMALL = new Set(['and', 'of', 'in', 'the', 'to', 'for', 'on', 'under']);
+const proper = (m) =>
+  m.replace(/[A-Za-z]+/g, (w, i) => (i > 0 && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : w === w.toUpperCase() && w.length > 1 ? w : w[0].toUpperCase() + w.slice(1)));
+const PROC_RE = new RegExp(String.raw`(?<![\w-])(` + PROCEDURES.map((p) => p.replace(/-/g, String.raw`\-`).replace(/ /g, String.raw`\s+`)).join('|') + String.raw`)(?![\w-])`, 'gi');
+// Applies to visible text in <body> only: never to tags, attributes, scripts or SVG.
+function capitaliseProcedures(html) {
+  const at = html.indexOf('<body');
+  let skip = 0;
+  const body = html.slice(at).split(/(<[^>]+>)/).map((part) => {
+    if (part.startsWith('<')) {
+      if (/^<(script|style|svg)\b/i.test(part) && !part.endsWith('/>')) skip++;
+      else if (/^<\/(script|style|svg)>/i.test(part)) skip = Math.max(0, skip - 1);
+      return part;
+    }
+    return skip ? part : part.replace(PROC_RE, proper);
+  });
+  return html.slice(0, at) + body.join('');
+}
+
 /* ---------- shared chrome ---------- */
 function head({ title: t, description, path }) {
   return `<!doctype html>
@@ -164,7 +200,7 @@ function footer() {
 }
 
 const page = (meta, body) =>
-  `${head(meta)}
+  capitaliseProcedures(`${head(meta)}
 <body data-page="${meta.id}">
 ${chrome()}
 ${header(meta.path)}
@@ -176,7 +212,7 @@ ${footer()}
 </div>
 </body>
 </html>
-`;
+`);
 
 /* ---------- sections ---------- */
 const practiceCard = (p, i) => `
@@ -206,6 +242,13 @@ const practiceGrid = (head = true) => `
     </div>
     <div class="pc-grid" data-flip-grid>
       ${practice.map(practiceCard).join('')}
+      <a class="pc pc-cta" href="/contact/" data-cta-tile data-cursor="Talk">
+        ${mark('seal', 'pc-cta-mark', ' data-cycle="slow"')}
+        <span class="pc-group">Not listed?</span>
+        <h3 class="pc-title">Your matter, <em>heard first.</em></h3>
+        <p class="pc-text">If your matter is not listed here, tell us what has happened. A first conversation stays within the chambers.</p>
+        <span class="pc-more">${roll('Speak to the chambers')}${arrow}</span>
+      </a>
     </div>
   </div>
 </section>`;
@@ -345,7 +388,7 @@ add(
   {
     id: 'home',
     title: `${site.firm} | ${site.descriptor}, ${site.city}`,
-    description: `${site.firm}: advocates in ${site.city} practising before the Supreme Court of India, the High Court, the Family and Magistrate courts of Delhi and the Central Administrative Tribunal.`,
+    description: `${site.firm}: advocates in ${site.city} practising before the Supreme Court of India, the High Court and the District Courts.`,
   },
   `
 <section class="hero" data-theme="dark">
@@ -353,7 +396,7 @@ add(
   <div class="hero-vignette" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <p class="hero-kicker" data-hero-item><span class="hk-line"></span>${esc(site.descriptor)} · ${esc(site.city)}</p>
-    <h1 class="hero-title" data-hero-title>Litigation. Arbitration. <em>Family Courts.</em></h1>
+    <h1 class="hero-title" data-hero-title>Litigation. Appeals. <em>Arbitration.</em></h1>
     <div class="hero-foot">
       <p class="hero-lede" data-hero-item>${esc(intro)}</p>
       <div class="hero-actions" data-hero-item>${btn('/contact/', 'Request a consultation', 'brass')}${btn('/practice/', 'Practice areas', 'ghost')}</div>
@@ -424,7 +467,7 @@ add(
   '/about/',
   { id: 'about', title: `About | ${site.firm}`, description: `About the ${site.firm}, ${site.descriptor.toLowerCase()} in ${site.city}.` },
   `
-${pageHero('About the chambers', 'Litigation. Appeals. <em>Arbitration.</em>', esc(intro), [[null, 'About']])}
+${pageHero('About the chambers', 'Supreme Court. High Court. <em>District Courts.</em>', esc(intro), [[null, 'About']])}
 
 <section class="about-intro">
   <div class="wrap about-grid">
@@ -476,7 +519,7 @@ add(
   '/practice/',
   { id: 'practice', title: `Practice areas | ${site.firm}`, description: `Practice areas of the ${site.firm}: ${practice.map((p) => p.title).join(', ')}.` },
   `
-${pageHero('Practice areas', 'What we <em>do.</em>', 'Criminal, civil and commercial matters, from the Magistrate’s court to the Supreme Court of India.', [[null, 'Practice']])}
+${pageHero('Practice areas', 'What we <em>do.</em>', 'Criminal, civil and commercial matters, from the District Courts to the Supreme Court of India.', [[null, 'Practice']])}
 ${practiceGrid(false)}
 ${faqSection()}`,
 );

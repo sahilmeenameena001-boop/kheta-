@@ -11,7 +11,7 @@ export const site = {
   short: 'Kheta & Srivastava',
   name: 'Anmol Kheta & Tanya Srivastava',
   descriptor: 'Advocates',
-  tagline: 'Litigation. Arbitration. Family Courts.',
+  tagline: 'Litigation. Appeals. Arbitration.',
   city: 'New Delhi',
   phone: '+91 90962 34666',
   email: '', // e.g. 'chambers@example.in'
@@ -23,25 +23,25 @@ export const site = {
 
 // INEX overview.personal_introduction / overview.professional_identity
 export const intro =
-  'Chambers of Anmol Kheta & Tanya Srivastava represents clients across multiple forums in Delhi, including the Supreme Court of India and the Family Courts at Saket, Tis Hazari, Karkardooma, Rohini and Dwarka.';
+  'Chambers of Anmol Kheta & Tanya Srivastava represents clients before the Supreme Court of India, the High Court and the District Courts in Delhi.';
 
 export const statement =
-  'We appear in Criminal Litigation, Supreme Court Appeals and Special Leave Petitions, Commercial Recovery, Cheque Bounce cases under the Negotiable Instruments Act, Writ Petitions, Insolvency and Arbitration: from the Magistrate’s court to the Supreme Court of India.';
+  'We appear in Criminal Litigation, Supreme Court Appeals and Special Leave Petitions, Commercial Recovery, Cheque Bounce cases under the Negotiable Instruments Act, Writ Petitions, Insolvency and Arbitration: from the District Courts to the Supreme Court of India.';
 
 // The forums strip under the hero
-export const forumStrip = ['Supreme Court of India', 'High Court', 'Family Courts, Delhi', 'Central Administrative Tribunal'];
+export const forumStrip = ['Supreme Court of India', 'High Court', 'District Courts'];
 
 // INEX practice.courts_jurisdiction, grouped into three tiers for the colonnade
 export const courts = [
   {
     tier: 'I',
-    name: 'District, Family & Magistrate Courts',
-    note: 'Family Courts at Saket, Tis Hazari, Karkardooma and Dwarka; Chief Metropolitan Magistrates at Tis Hazari and Saket; District & Sessions Courts at Rohini and Dwarka.',
+    name: 'District Courts',
+    note: 'Bail Applications, Criminal Trials, Cheque Bounce complaints, Matrimonial Disputes and Execution Applications before the District Courts of Delhi.',
   },
   {
     tier: 'II',
-    name: 'High Court & Tribunals',
-    note: 'Bail Applications, Criminal Petitions, Writ Petitions and Arbitration Petitions before the High Court, and service matters before the Central Administrative Tribunal, Delhi.',
+    name: 'High Court',
+    note: 'Bail Applications, Criminal Petitions, Quashing Petitions, Writ Petitions and Arbitration Petitions before the High Court.',
   },
   {
     tier: 'III',
@@ -53,10 +53,8 @@ export const courts = [
 // INEX practice.courts_jurisdiction, in full, for the contact and about pages
 export const forums = [
   ['Supreme Court of India', 'New Delhi'],
-  ['Family Courts, Delhi', 'Saket (South), Tis Hazari (West), Karkardooma (Shahdara and North East), Dwarka (South West)'],
-  ['Chief Metropolitan Magistrates, Delhi', 'Tis Hazari (West), Saket (South), Karkardooma (Shahdara)'],
-  ['District & Sessions Courts, Delhi', 'Rohini (North West), Dwarka (South West)'],
-  ['Central Administrative Tribunal', 'Delhi'],
+  ['High Court', 'Delhi'],
+  ['District Courts', 'Delhi'],
 ];
 
 // INEX advantage.personal_values ("expertise" dropped: flagged under Rule 36)
@@ -83,8 +81,8 @@ export const chapters = [
   {
     mark: 'arc',
     kicker: 'The arc',
-    title: 'From the Magistrate to the Supreme Court.',
-    text: 'The advocates appear before the Magistrate, Family and Sessions courts of Delhi, the High Court, the Central Administrative Tribunal and the Supreme Court of India, so a matter can be followed through every forum it reaches.',
+    title: 'From the District Courts to the Supreme Court.',
+    text: 'The advocates appear before the Supreme Court of India, the High Court and the District Courts, so a matter can be followed through every court it reaches.',
   },
 ];
 
@@ -121,19 +119,19 @@ export const practice = [
     tagline: 'Criminal Appeals. Bail Applications.',
     short: 'Criminal Appeals, Special Leave Petitions (Criminal), Bail Applications and Quashing Petitions.',
     intro: [
-      'Tanya Srivastava and Anmol Kheta represent clients in Criminal Appeals, Special Leave Petitions (Criminal) and Bail Applications before the Supreme Court and the District & Sessions Judges of Delhi.',
+      'Tanya Srivastava and Anmol Kheta represent clients in Criminal Appeals, Special Leave Petitions (Criminal) and Bail Applications before the Supreme Court and the District Courts of Delhi.',
       'Before the High Court, the advocates appear in Bail Applications, criminal miscellaneous cases and petitions for Quashing of proceedings, including those that arise from Cheque Bounce allegations.',
     ],
     services: [
       ['Bail Applications', 'Filing the application, securing notice to the State or the Additional Public Prosecutor, obtaining the status report and arguing for Bail.'],
       ['Quashing Petitions', 'Petitions before the High Court to quash proceedings that amount to an abuse of process.'],
       ['Criminal Miscellaneous Petitions', 'Miscellaneous applications and petitions in pending criminal proceedings.'],
-      ['Criminal Appeals', 'Appeals before the District & Sessions Judges and the Supreme Court.'],
+      ['Criminal Appeals', 'Appeals before the District Courts and the Supreme Court.'],
       ['Special Leave Petitions (Criminal)', 'Petitions before the Supreme Court against judgments and orders in criminal matters.'],
-      ['Magistrate & Sessions Proceedings', 'Appearances before the Chief Metropolitan Magistrates at Tis Hazari and Saket, and the Sessions Courts at Rohini and Dwarka.'],
+      ['Criminal Trials', 'Appearances in Criminal Trials and Bail matters before the District Courts of Delhi.'],
     ],
     law: ['Bharatiya Nyaya Sanhita, 2023', 'Bharatiya Nagarik Suraksha Sanhita, 2023', 'Bharatiya Sakshya Adhiniyam, 2023'],
-    forums: ['Supreme Court of India', 'High Court', 'District & Sessions Courts, Rohini and Dwarka', 'Chief Metropolitan Magistrates, Tis Hazari and Saket'],
+    forums: ['Supreme Court of India', 'High Court', 'District Courts'],
     steps: STAGES.bail,
   },
   {
@@ -144,7 +142,7 @@ export const practice = [
     short: 'Special Leave Petitions (Civil), Civil Appeals and Transfer Petitions before the Supreme Court of India.',
     intro: [
       'The advocates appear in Special Leave Petitions (Civil), Civil Appeals and Transfer Petitions before the Supreme Court of India.',
-      'These are civil disputes that call for appellate intervention at the highest judicial level, carried up from the District & Sessions Judges and the courts below.',
+      'These are civil disputes that call for appellate intervention at the highest judicial level, carried up from the District Courts and the High Court.',
     ],
     services: [
       ['Special Leave Petitions (Civil)', 'Petitions seeking leave to appeal against judgments and orders in civil matters.'],
@@ -152,7 +150,7 @@ export const practice = [
       ['Transfer Petitions', 'Petitions to transfer proceedings from one court to another.'],
     ],
     law: ['Constitution of India', 'Code of Civil Procedure, 1908'],
-    forums: ['Supreme Court of India', 'District & Sessions Courts, Delhi'],
+    forums: ['Supreme Court of India', 'High Court', 'District Courts'],
     steps: STAGES.general,
   },
   {
@@ -178,19 +176,19 @@ export const practice = [
     slug: 'civil-miscellaneous-litigation',
     group: 'litigation',
     title: 'Civil & Miscellaneous Litigation',
-    tagline: 'Original Applications. Administrative Tribunal.',
-    short: 'Original Applications and Review Petitions, including before the Central Administrative Tribunal, Delhi.',
+    tagline: 'Original Applications. Service Matters.',
+    short: 'Original Applications, Review Petitions and civil proceedings, including Service Matters of government employees.',
     intro: [
-      'The advocates appear in Original Applications and Review Petitions before the Principal Judge and the Central Administrative Tribunal, Delhi.',
-      'Before the Tribunal, the work concerns administrative and service law disputes of government employees. The civil matters are governed by the Code of Civil Procedure, the Limitation Act and the Indian Contract Act.',
+      'The advocates appear in Original Applications and Review Petitions in civil and Service Matters.',
+      'The work covers administrative and service law disputes of government employees, and civil matters governed by the Code of Civil Procedure, the Limitation Act and the Indian Contract Act.',
     ],
     services: [
-      ['Original Applications', 'Service and administrative disputes before the Central Administrative Tribunal, Delhi.'],
-      ['Review Petitions', 'Seeking review of orders by the court or tribunal that passed them.'],
-      ['Civil Proceedings', 'Civil disputes before the Principal Judge.'],
+      ['Original Applications', 'Service and administrative disputes of government employees.'],
+      ['Review Petitions', 'Seeking review of orders by the court that passed them.'],
+      ['Civil Proceedings', 'Civil disputes before the District Courts of Delhi.'],
     ],
     law: ['Code of Civil Procedure, 1908', 'Limitation Act, 1963', 'Indian Contract Act, 1872'],
-    forums: ['Central Administrative Tribunal, Delhi', 'Principal Judge, Delhi'],
+    forums: ['High Court', 'District Courts'],
     steps: STAGES.general,
   },
   {
@@ -200,7 +198,7 @@ export const practice = [
     tagline: 'Execution Applications. Contract Disputes.',
     short: 'Execution Applications and Special Leave Petitions for the recovery of commercial debts and enforcement of contracts.',
     intro: [
-      'The chambers handles Execution Applications and Special Leave Petitions (Civil) before the Supreme Court and the Chief Metropolitan Magistrate, South, Saket Court.',
+      'The chambers handles Execution Applications and Special Leave Petitions (Civil) before the Supreme Court and the District Courts of Delhi.',
       'These matters arise under the Indian Contract Act, the Specific Relief Act and the Companies Act, and concern the recovery of commercial debts and the enforcement of contractual obligations.',
     ],
     services: [
@@ -210,7 +208,7 @@ export const practice = [
       ['Special Leave Petitions (Civil)', 'Carrying recovery disputes to the Supreme Court where required.'],
     ],
     law: ['Indian Contract Act, 1872', 'Specific Relief Act, 1963', 'Companies Act, 2013'],
-    forums: ['Supreme Court of India', 'Chief Metropolitan Magistrate, South, Saket Court'],
+    forums: ['Supreme Court of India', 'District Courts'],
     steps: STAGES.general,
   },
   {
@@ -297,11 +295,11 @@ export const counsel = [
 export const about = [
   'Chambers of Anmol Kheta & Tanya Srivastava was founded by Ms. Tanya Srivastava and Anmol Anil Kheta, who earlier worked as associates in several law chambers on criminal, civil and arbitration matters.',
   'The practice covers Criminal Litigation, Supreme Court Appeals and Special Leave Petitions, Commercial Recovery, civil and miscellaneous litigation, Cheque Bounce cases under the Negotiable Instruments Act, Writ Petitions, Insolvency and company law, and Arbitration.',
-  'The advocates appear before the Supreme Court of India, the High Court, the Family Courts and Chief Metropolitan Magistrates at Saket, Tis Hazari and Karkardooma, the District & Sessions Courts at Rohini and Dwarka, and the Central Administrative Tribunal, Delhi.',
+  'The advocates appear before the Supreme Court of India, the High Court and the District Courts of Delhi.',
 ];
 
 export const faqs = [
-  ['Where do the advocates appear?', 'Before the Supreme Court of India, the High Court, the Family Courts and Chief Metropolitan Magistrates at Saket, Tis Hazari and Karkardooma, the District & Sessions Courts at Rohini and Dwarka, and the Central Administrative Tribunal, Delhi.'],
+  ['Where do the advocates appear?', 'Before the Supreme Court of India, the High Court and the District Courts of Delhi.'],
   ['What kinds of matters does the chambers take?', 'Criminal Litigation and Bail, Supreme Court Appeals and Special Leave Petitions, Writ Petitions, civil and service matters, Commercial Recovery, Cheque Bounce cases, Insolvency and company law, and Arbitration.'],
   ['Which laws does the work involve?', 'Among others, the Bharatiya Nyaya Sanhita, the Bharatiya Nagarik Suraksha Sanhita, the Negotiable Instruments Act, the Constitution of India, the Arbitration and Conciliation Act, the Insolvency and Bankruptcy Code, the Indian Contract Act and the Code of Civil Procedure.'],
   ['Is a first conversation confidential?', 'Yes. Discretion is one of the values the chambers works by. What you share stays within the chambers, whether or not you go on to instruct the advocates.'],

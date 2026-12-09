@@ -398,14 +398,25 @@ function story() {
 function practiceFilter() {
   const grid = $('[data-flip-grid]');
   if (!grid) return;
-  const cards = $$('.pc', grid);
-  gsap.from(cards, { opacity: 0, y: 60, duration: 1.1, stagger: { each: 0.07, grid: 'auto' }, scrollTrigger: { trigger: grid, start: 'top 85%' } });
+  const cards = $$('.pc:not([data-cta-tile])', grid);
+  const cta = $('[data-cta-tile]', grid);
+  // the contact tile spans whatever cells are left in the last row
+  const fitCta = () => {
+    if (!cta) return;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    const n = cards.filter((c) => !c.classList.contains('is-hidden')).length % cols;
+    cta.style.gridColumn = `span ${n ? cols - n : cols}`;
+  };
+  fitCta();
+  addEventListener('resize', fitCta);
+  gsap.from([...cards, cta].filter(Boolean), { opacity: 0, y: 60, duration: 1.1, stagger: { each: 0.07, grid: 'auto' }, scrollTrigger: { trigger: grid, start: 'top 85%' } });
   $$('[data-filter]').forEach((b) =>
     b.addEventListener('click', () => {
       const f = b.dataset.filter;
       $$('[data-filter]').forEach((x) => x.setAttribute('aria-selected', x === b));
-      const state = Flip.getState(cards);
+      const state = Flip.getState([...cards, cta].filter(Boolean));
       cards.forEach((c) => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.group !== f));
+      fitCta();
       Flip.from(state, {
         duration: 0.8,
         ease: 'expo.inOut',
