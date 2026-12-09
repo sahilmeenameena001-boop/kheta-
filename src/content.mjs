@@ -65,27 +65,21 @@ export const values = [
   { k: 'Discretion', t: 'Family, criminal and commercial disputes are personal. What you share with the chambers stays with the chambers.' },
 ];
 
-// The three logo directions, used as chapters of the scroll story on the home page.
-export const chapters = [
-  {
-    mark: 'column',
-    kicker: 'The column',
-    title: 'Grounded in statute.',
-    text: 'The work rests on the law that governs it: the Bharatiya Nyaya Sanhita and Nagarik Suraksha Sanhita, the Negotiable Instruments Act, the Constitution of India, the Arbitration and Conciliation Act, the Insolvency and Bankruptcy Code and the Code of Civil Procedure.',
-  },
-  {
-    mark: 'seal',
-    kicker: 'The seal',
-    title: 'Integrity, trust, discretion.',
-    text: 'The three values the chambers works by. A matter is handled on its record, the client is kept informed at every stage, and what is shared in confidence stays in confidence.',
-  },
-  {
-    mark: 'arc',
-    kicker: 'The arc',
-    title: 'From the District Courts to the Supreme Court.',
-    text: 'The advocates appear before the Supreme Court of India, the High Court and the District Courts, so a matter can be followed through every court it reaches.',
-  },
-];
+// The statute shelf on the home page: the Acts the chambers' work rests on (INEX practice.statutory_framework).
+// Each book opens the practice area that lists it. `tone` picks the binding, `h` the height of the spine.
+export const shelf = {
+  title: 'Grounded in <em>statute.</em>',
+  text: 'The work rests on the law that governs it. These are the Acts on the shelf: each one opens the practice area where it is used.',
+  books: [
+    { t: 'Constitution of India', y: '1950', slug: 'writ-high-court', tone: 'navy', h: 100 },
+    { t: 'Bharatiya Nyaya Sanhita', y: '2023', slug: 'criminal-litigation', tone: 'buff', h: 90 },
+    { t: 'Bharatiya Nagarik Suraksha Sanhita', y: '2023', slug: 'criminal-litigation', tone: 'buff', h: 90 },
+    { t: 'Negotiable Instruments Act', y: '1881', slug: 'cheque-bounce-ni-act', tone: 'oxblood', h: 82 },
+    { t: 'Code of Civil Procedure', y: '1908', slug: 'civil-miscellaneous-litigation', tone: 'buff', h: 94 },
+    { t: 'Arbitration and Conciliation Act', y: '1996', slug: 'arbitration', tone: 'navy', h: 86 },
+    { t: 'Insolvency and Bankruptcy Code', y: '2016', slug: 'insolvency-company-law', tone: 'oxblood', h: 92 },
+  ],
+};
 
 // INEX litigation.roles_responsibilities: the stages every proceeding passes through
 export const process = [

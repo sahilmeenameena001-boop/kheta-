@@ -2,7 +2,7 @@
 // Run with `npm run pages` (also runs automatically before `npm run dev` and `npm run build`).
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { site, intro, statement, forumStrip, courts, forums, values, chapters, process, groups, practice, counsel, about, faqs, disclaimer } from '../src/content.mjs';
+import { site, intro, statement, forumStrip, courts, forums, values, shelf, process, groups, practice, counsel, about, faqs, disclaimer } from '../src/content.mjs';
 import { COLUMN_DISC, COLUMN_SHADOW, SEAL_SQUARE, SEAL_AT, ARC, ARC_AT, NAME, NAME_VIEWBOX, CHAMBERS, CHAMBERS_VIEWBOX } from '../src/marks.js';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -15,7 +15,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 /* ---------- marks and lettering ---------- */
 const SHAPES = { column: [COLUMN_DISC, SEAL_AT], seal: [SEAL_SQUARE, SEAL_AT], arc: [ARC, ARC_AT] };
-// A morphing mark. JS (src/marks-motion.js) morphs .mk-base and .mk-glyph between the three directions.
+// One of the three logo directions (column disc, AT seal, AT arc).
 const mark = (stage = 'column', cls = '', attrs = '') => {
   const [base, glyph] = SHAPES[stage];
   return `<svg class="mk ${cls}" viewBox="0 0 100 100" data-stage="${stage}" aria-hidden="true"${attrs}><path class="mk-shadow" d="${COLUMN_SHADOW}"/><path class="mk-base" d="${base}"/><path class="mk-glyph" d="${glyph}"/></svg>`;
@@ -27,7 +27,7 @@ const glyphUses = (vb, paths, id, cls, label) =>
 const wordmark = (cls = '') =>
   `<span class="wordmark ${cls}">${glyphUses(CHAMBERS_VIEWBOX, CHAMBERS, 'ch', 'wm-chambers', 'Chambers of')}${glyphUses(NAME_VIEWBOX, NAME, 'nm', 'wm-name', site.name)}</span>`;
 const sprite = () =>
-  `<svg class="sprite" width="0" height="0" aria-hidden="true"><defs>${CHAMBERS.map((d, i) => `<path id="ch-${i}" d="${round(d)}"/>`).join('')}<symbol id="seal" viewBox="0 0 100 100"><path d="${SEAL_SQUARE}"/><path class="s-at" d="${SEAL_AT}"/></symbol></defs></svg>`;
+  `<svg class="sprite" width="0" height="0" aria-hidden="true"><defs>${CHAMBERS.map((d, i) => `<path id="ch-${i}" d="${round(d)}"/>`).join('')}<symbol id="rosette" viewBox="-104 -104 208 208"></symbol><symbol id="seal" viewBox="0 0 100 100"><path d="${SEAL_SQUARE}"/><path class="s-at" d="${SEAL_AT}"/></symbol></defs></svg>`;
 const sealUse = (cls) => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>`;
 
 const arrow = `<svg class="ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
@@ -104,23 +104,41 @@ function head({ title: t, description, path }) {
 
 const chrome = () => `${sprite()}
 <div class="loader" aria-hidden="true">
-  <div class="ld-fill"></div>
+  <i class="ld-door ld-door-l"></i><i class="ld-door ld-door-r"></i>
   <div class="ld-stage">
     ${mark('column', 'ld-mark')}
     ${wordmark('ld-word')}
+    <span class="ld-rule"><i data-ld-rule></i></span>
   </div>
-  <p class="ld-count"><span data-ld-count>00</span></p>
 </div>
 <div class="iris" aria-hidden="true"><div class="iris-disc"></div>${mark('seal', 'iris-mark')}</div>
 <div class="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div><div class="cursor-dot"></div></div>
-<div class="flutes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+<div class="desk" aria-hidden="true"><div class="lamp" data-lamp></div><div class="flutes"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`;
+
+/* ---------- engraved decoration behind light sections ---------- */
+// Guilloche rosettes (the lathe-work on stamp paper and court-fee stamps) are drawn by src/main.js into #rosette.
+const rosette = (cls) => `<svg class="deco deco-rosette ${cls}" viewBox="-104 -104 208 208" aria-hidden="true" data-rosette><use href="#rosette"/></svg>`;
+// Scales of justice: the beam and pans are separate groups so the balance can sway.
+const scales = (cls) => `<svg class="deco deco-scales ${cls}" viewBox="0 0 400 400" aria-hidden="true" data-scales>
+  <g class="sc-post"><circle cx="200" cy="46" r="9"/><path d="M200 55V318"/><path d="M193 96h14M193 104h14"/><path d="M168 318h64l10 16H158z"/><path d="M140 334h120v12H140z"/><path d="M120 346h160v14H120z"/></g>
+  <g class="sc-beam"><path d="M62 92C110 70 160 66 200 78C240 66 290 70 338 92"/><circle cx="200" cy="78" r="5"/><circle cx="62" cy="92" r="4"/><circle cx="338" cy="92" r="4"/></g>
+  <g class="sc-pan sc-pan-l"><path d="M62 96L22 226M62 96L102 226M62 96V226"/><path d="M14 226H110C104 258 82 270 62 270C42 270 20 258 14 226Z"/></g>
+  <g class="sc-pan sc-pan-r"><path d="M338 96L298 226M338 96L378 226M338 96V226"/><path d="M290 226H386C380 258 358 270 338 270C318 270 296 258 290 226Z"/></g>
+</svg>`;
+// A court portico: pediment, entablature, six columns and the steps.
+const portico = (cls) => `<svg class="deco deco-portico ${cls}" viewBox="0 0 600 330" aria-hidden="true" data-portico>
+  <path d="M30 96L300 18L570 96Z"/><path d="M84 88L300 30L516 88Z"/><circle cx="300" cy="64" r="11"/>
+  <path d="M30 96H570V110H30Z"/><path d="M44 110H556V124H44Z"/>
+  ${[0, 1, 2, 3, 4, 5].map((i) => { const x = 70 + i * 88; return `<path d="M${x - 6} 124h32v8h-32z"/><path d="M${x} 132V262M${x + 7} 132V262M${x + 13} 132V262M${x + 20} 132V262"/><path d="M${x - 6} 262h32v8h-32z"/>`; }).join('')}
+  <path d="M30 270H570V284H30Z"/><path d="M14 284H586V298H14Z"/><path d="M0 298H600V312H0Z"/>
+</svg>`;
 
 function header(path) {
   const on = (href) => (href === '/' ? path === '/' : path.startsWith(href));
   return `
 <header class="header" data-header>
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="${esc(site.firm)}, home">${mark('column', 'brand-mark', ' data-cycle')}${wordmark()}</a>
+    <a class="brand" href="/" aria-label="${esc(site.firm)}, home">${mark('column', 'brand-mark')}${wordmark()}</a>
     <nav class="nav" aria-label="Main">
       ${NAV.map(([href, label]) => `<a href="${href}"${on(href) ? ' aria-current="page"' : ''}>${roll(label)}</a>`).join('')}
     </nav>
@@ -156,7 +174,7 @@ function footer() {
 <section class="cta" data-theme="dark">
   <div class="cta-glow" aria-hidden="true"></div>
   <div class="wrap cta-inner">
-    ${mark('seal', 'cta-mark', ' data-cycle="slow"')}
+    ${mark('seal', 'cta-mark')}
     ${title('h2', 'Speak to the <em>chambers.</em>', 'cta-title')}
     <p class="cta-text" data-reveal>Tell us what has happened. Discretion is one of the values the chambers works by: a first conversation stays within the chambers.</p>
     <div class="cta-actions" data-reveal>${btn('/contact/', 'Request a consultation', 'brass')}</div>
@@ -228,6 +246,7 @@ const practiceCard = (p, i) => `
 
 const practiceGrid = (head = true) => `
 <section class="practice" id="practice">
+  ${portico('deco-b')}
   <div class="wrap">
     ${
       head
@@ -243,7 +262,7 @@ const practiceGrid = (head = true) => `
     <div class="pc-grid" data-flip-grid>
       ${practice.map(practiceCard).join('')}
       <a class="pc pc-cta" href="/contact/" data-cta-tile data-cursor="Talk">
-        ${mark('seal', 'pc-cta-mark', ' data-cycle="slow"')}
+        ${mark('seal', 'pc-cta-mark')}
         <span class="pc-group">Not listed?</span>
         <h3 class="pc-title">Your matter, <em>heard first.</em></h3>
         <p class="pc-text">If your matter is not listed here, tell us what has happened. A first conversation stays within the chambers.</p>
@@ -283,6 +302,8 @@ const colonnade = () => `
 const processSection = () => `
 <section class="process" data-process>
   <div class="process-pin">
+    <div class="ledger" aria-hidden="true"></div>
+    ${scales('deco-c')}
     <div class="wrap process-head">
       ${eyebrow('Method', 'V')}
       ${title('h2', 'The way <em>we work.</em>')}
@@ -305,6 +326,7 @@ const processSection = () => `
 
 const counselSection = () => `
 <section class="counsel">
+  ${rosette('deco-d')}
   <div class="wrap">
     <div class="sec-head">
       ${eyebrow('Counsel', 'VI')}
@@ -335,6 +357,7 @@ const counselSection = () => `
 
 const faqSection = () => `
 <section class="faq">
+  ${scales('deco-e')}
   <div class="wrap faq-grid">
     <div class="sec-head">
       ${eyebrow('Questions', 'VII')}
@@ -363,14 +386,14 @@ const pageHero = (kicker, h1, lede, crumbs = []) => `
     <h1 class="title phero-title" data-split>${h1}</h1>
     ${lede ? `<p class="phero-lede" data-reveal>${lede}</p>` : ''}
   </div>
-  ${mark('column', 'phero-mark', ' data-cycle="slow"')}
 </section>`;
 
 const forumList = () => `
 <section class="forums">
+  ${portico('deco-f')}
   <div class="wrap forums-grid">
     <div>
-      ${eyebrow('Where we appear', '')}
+      ${eyebrow('Where we appear')}
       ${title('h2', 'Courts & <em>jurisdiction.</em>')}
     </div>
     <dl class="info-list" data-reveal>
@@ -402,7 +425,6 @@ add(
       <div class="hero-actions" data-hero-item>${btn('/contact/', 'Request a consultation', 'brass')}${btn('/practice/', 'Practice areas', 'ghost')}</div>
     </div>
   </div>
-  <div class="hero-mark-wrap" data-hero-mark>${mark('column', 'hero-mark')}</div>
   <div class="hero-courts" data-hero-item>
     ${forumStrip.map((c) => `<span>${esc(c)}</span>`).join('<i aria-hidden="true"></i>')}
   </div>
@@ -421,6 +443,7 @@ add(
 </section>
 
 <section class="statement" id="statement">
+  ${rosette('deco-a')}
   <div class="st-watermark" aria-hidden="true" data-st-water>Kheta <em>&amp;</em> Srivastava</div>
   <div class="wrap st-grid">
     <div class="st-visual">
@@ -433,7 +456,7 @@ add(
         .join('')}
       <div class="st-badge" aria-hidden="true">
         <svg class="st-ring" viewBox="0 0 200 200" data-st-ring><defs><path id="st-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#st-circ" textLength="500">Chambers · Kheta &amp; Srivastava · New Delhi ·</textPath></text></svg>
-        ${mark('seal', 'st-seal', ' data-cycle="slow"')}
+        ${mark('seal', 'st-seal')}
       </div>
     </div>
     <div class="st-copy">
@@ -447,31 +470,31 @@ add(
   </div>
 </section>
 
-<section class="story" data-story>
-  <div class="story-pin">
-    <div class="wrap story-grid">
-      <div class="story-visual">
-        <div class="story-ring" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/></svg></div>
-        ${mark('column', 'story-mark', ' data-story-mark')}
-        <ol class="story-dots" aria-hidden="true">${chapters.map((c, i) => `<li${i ? '' : ' class="on"'}>${ROMAN[i]}</li>`).join('')}</ol>
-      </div>
-      <div class="story-text">
-        ${eyebrow('Three marks, one practice', 'II')}
-        <div class="story-chapters">
-          ${chapters
-            .map(
-              (c, i) => `
-          <article class="chapter${i ? '' : ' on'}" data-chapter="${c.mark}">
-            <div class="chapter-sticky">${mark(c.mark, 'chapter-mark')}</div>
-            <p class="chapter-kicker">${esc(c.kicker)}</p>
-            <h3 class="chapter-title">${esc(c.title)}</h3>
-            <p class="chapter-text">${esc(c.text)}</p>
-          </article>`,
-            )
-            .join('')}
-        </div>
-      </div>
+<section class="shelf" data-theme="dark" data-shelf>
+  <div class="wrap shelf-grid">
+    <div class="shelf-copy">
+      ${eyebrow('The statute shelf', 'II')}
+      ${title('h2', shelf.title)}
+      <p class="shelf-text" data-reveal>${esc(shelf.text)}</p>
+      <p class="shelf-caption" data-shelf-caption aria-live="polite"><span class="sc-act">Seven Acts</span><span class="sc-area">Choose a book</span></p>
     </div>
+    <div class="shelf-case">
+      <div class="shelf-glow" aria-hidden="true"></div>
+      <ol class="shelf-row">
+        ${shelf.books
+          .map((b) => {
+            const area = practice.find((p) => p.slug === b.slug).title;
+            return `<li><a class="book book-${b.tone}" href="/practice/${b.slug}/" style="--h:${b.h}%" data-act="${esc(b.t)}, ${b.y}" data-area="${esc(area)}" data-cursor="Open" aria-label="${esc(b.t)}, ${b.y}: ${esc(area)}"><span class="bk-bands" aria-hidden="true"></span><span class="bk-title">${esc(b.t)}</span><span class="bk-year">${b.y}</span></a></li>`;
+          })
+          .join('')}
+      </ol>
+      <div class="shelf-board" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <ol class="shelf-values">
+      ${values.map((v, i) => `<li data-reveal><span class="sv-n">${ROMAN[i]}</span><h3>${esc(v.k)}</h3><p>${esc(v.t)}</p></li>`).join('')}
+    </ol>
   </div>
 </section>
 
@@ -489,6 +512,7 @@ add(
 ${pageHero('About the chambers', 'Supreme Court. High Court. <em>District Courts.</em>', esc(intro), [[null, 'About']])}
 
 <section class="about-intro">
+  ${rosette('deco-a')}
   <div class="wrap about-grid">
     <div>
       ${eyebrow('Who we are', 'I')}
@@ -552,10 +576,11 @@ practice.forEach((p, i) => {
 ${pageHero(`Practice · ${pad(i + 1)} · ${p.tagline}`, esc(p.title), esc(p.short), [['/practice/', 'Practice'], [null, p.title]])}
 
 <section class="detail">
+  ${rosette('deco-g')}
   <div class="wrap detail-grid">
     <aside class="detail-aside">
       <div class="aside-card" data-reveal>
-        ${mark('seal', 'aside-mark', ' data-cycle="slow"')}
+        ${mark('seal', 'aside-mark')}
         <p class="aside-h">Forums</p>
         <ul>${p.forums.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <p class="aside-h">Statutes</p>
@@ -606,6 +631,7 @@ add(
 ${pageHero('Contact', 'Request a <em>consultation.</em>', 'Tell us briefly what has happened. Everything you share is confidential.', [[null, 'Contact']])}
 
 <section class="contact">
+  ${rosette('deco-g')}
   <div class="wrap contact-grid">
     <div class="contact-info">
       ${eyebrow('The chambers', 'I')}

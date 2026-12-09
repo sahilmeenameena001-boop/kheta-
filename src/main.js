@@ -2,16 +2,14 @@ import './style.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { Flip } from 'gsap/Flip';
 import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
-import { COLUMN_DISC, SEAL_SQUARE, SEAL_AT, ARC, ARC_AT } from './marks.js';
 import { fluteLight } from './gl.js';
 import { site } from './content.mjs';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin, DrawSVGPlugin, Flip, CustomEase);
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, Flip, CustomEase);
 CustomEase.create('chamber', 'M0,0 C0.2,0.7 0.1,1 1,1');
 CustomEase.create('lift', 'M0,0 C0.65,0 0.1,1 1,1');
 gsap.defaults({ ease: 'chamber', duration: 1 });
@@ -39,43 +37,9 @@ if (!reduced) {
 }
 const scrollTo = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.4 }) : window.scrollTo({ top: typeof y === 'number' ? y : 0 }));
 
-/* ---------- logo morph ---------- */
-// Each mark has a base shape and a glyph. The three logo directions:
-const STAGES = {
-  column: { base: COLUMN_DISC, glyph: SEAL_AT },
-  seal: { base: SEAL_SQUARE, glyph: SEAL_AT },
-  arc: { base: ARC, glyph: ARC_AT },
-};
-const ORDER = ['column', 'seal', 'arc'];
-
-function morphTo(svg, stage, duration = 1.1) {
-  const s = STAGES[stage];
-  const tl = gsap.timeline({ onStart: () => svg.setAttribute('data-stage', stage) });
-  tl.to($('.mk-base', svg), { morphSVG: { shape: s.base, shapeIndex: 'auto' }, duration, ease: 'expo.inOut' }, 0);
-  tl.to($('.mk-glyph', svg), { morphSVG: { shape: s.glyph, shapeIndex: 'auto' }, duration, ease: 'expo.inOut' }, 0);
-  return tl;
-}
-
-// Marks marked data-cycle morph through the three directions while they are on screen.
-function cycleMarks() {
-  $$('[data-cycle]').forEach((svg, i) => {
-    const hold = svg.dataset.cycle === 'slow' ? 3.4 : 2.4;
-    let k = ORDER.indexOf(svg.dataset.stage);
-    const loop = gsap.timeline({ repeat: -1, paused: true, delay: i * 0.3 });
-    ORDER.forEach(() => {
-      k = (k + 1) % 3;
-      const next = ORDER[k];
-      loop.add(() => morphTo(svg, next), `+=${hold}`);
-    });
-    loop.to({}, { duration: 1.2 });
-    ScrollTrigger.create({ trigger: svg, start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? loop.play() : loop.pause()) });
-    // hovering the brand jumps to the next direction straight away
-    const host = svg.closest('a');
-    if (host) host.addEventListener('mouseenter', () => morphTo(svg, ORDER[(ORDER.indexOf(svg.dataset.stage) + 1) % 3], 0.9));
-  });
-}
-
 /* ---------- loader (first visit in a session) ---------- */
+// The column mark is drawn in brass on the closed doors of the chambers, the name rises under it,
+// and the two doors part on the home page.
 function loader() {
   const el = $('.loader');
   if (!root.classList.contains('first-visit') || reduced) {
@@ -84,44 +48,35 @@ function loader() {
   }
   store('akts-loaded', '1');
   lenis?.stop();
+  // a stall while the page loads must not skip the intro
+  gsap.ticker.lagSmoothing(500, 33);
   return new Promise((done) => {
     const mk = $('.ld-mark', el);
     const base = $('.mk-base', mk);
     const glyphs = $$('.ld-word .g', el);
-    const count = $('[data-ld-count]', el);
-    const n = { v: 0 };
-    gsap.set(base, { fill: 'transparent', stroke: '#a88a63', strokeWidth: 0.6 });
-    gsap.set($('.mk-shadow', mk), { opacity: 0, x: -8 });
-    gsap.set(glyphs, { opacity: 0, y: 26 });
-    const tl = gsap.timeline({ defaults: { ease: 'chamber' } });
-    tl.to(n, { v: 100, duration: 4.6, ease: 'power1.inOut', onUpdate: () => (count.textContent = String(Math.round(n.v)).padStart(2, '0')) }, 0)
-      .from(base, { drawSVG: '0%', duration: 1.4, ease: 'power2.inOut' }, 0.1)
-      .to(base, { fill: '#1f2a44', strokeWidth: 0, duration: 0.6 }, 1.3)
-      .to($('.mk-shadow', mk), { opacity: 1, x: 0, duration: 0.8 }, 1.4)
-      .to(glyphs, { opacity: 1, y: 0, duration: 0.9, stagger: 0.03 }, 1.2)
-      .add(() => morphTo(mk, 'seal', 0.9), 2.3)
-      .add(() => morphTo(mk, 'arc', 0.9), 3.3)
-      .add(() => morphTo(mk, 'seal', 0.8), 4.2)
-      .add(() => {
-        // the seal's square opens out into the page
-        const r = base.getBoundingClientRect();
-        const W = innerWidth,
-          H = innerHeight;
-        const fill = $('.ld-fill', el);
-        gsap.set(fill, { clipPath: `inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px)` });
-        gsap.timeline({
-          onComplete: () => {
-            el.style.display = 'none';
-            root.classList.remove('first-visit');
-            lenis?.start();
-          },
-        })
-          .to($('.ld-stage', el), { opacity: 0, duration: 0.35 }, 0)
-          .to($('.ld-count', el), { opacity: 0, duration: 0.3 }, 0)
-          .to(fill, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.9, ease: 'expo.inOut' }, 0.05)
-          .add(done, 0.65)
-          .to(el, { opacity: 0, duration: 0.5 }, 0.95);
-      }, 5.15);
+    const stage = $('.ld-stage', el);
+    gsap.set(base, { fill: 'rgba(245,239,226,0)', stroke: '#cfae7c', strokeWidth: 0.5 });
+    gsap.set($('.mk-shadow', mk), { opacity: 0, x: -6 });
+    gsap.set(glyphs, { opacity: 0, y: 22 });
+    gsap
+      .timeline({
+        defaults: { ease: 'chamber' },
+        onComplete: () => {
+          el.style.display = 'none';
+          root.classList.remove('first-visit');
+          gsap.ticker.lagSmoothing(0);
+          lenis?.start();
+        },
+      })
+      .from(base, { drawSVG: '0%', duration: 1.25, ease: 'power2.inOut' }, 0.15)
+      .to($('[data-ld-rule]', el), { scaleX: 1, duration: 2.1, ease: 'power1.inOut' }, 0.15)
+      .to(glyphs, { opacity: 1, y: 0, duration: 0.8, stagger: 0.025 }, 0.55)
+      .to(base, { fill: 'rgba(245,239,226,1)', strokeWidth: 0, duration: 0.7 }, 1.2)
+      .to($('.mk-shadow', mk), { opacity: 1, x: 0, duration: 0.8 }, 1.25)
+      .to(stage, { opacity: 0, y: -18, duration: 0.5, ease: 'power2.in' }, 2.35)
+      .add(done, 2.75)
+      .to($('.ld-door-l', el), { xPercent: -101, duration: 1.25, ease: 'lift' }, 2.7)
+      .to($('.ld-door-r', el), { xPercent: 101, duration: 1.25, ease: 'lift' }, 2.7);
   });
 }
 
@@ -268,32 +223,17 @@ function hero(intro) {
   const title = $('[data-hero-title]', h);
   const split = SplitText.create(title, { type: 'lines,words', mask: 'lines', linesClass: 'split-line', wordsClass: 'word' });
   gsap.set(title, { visibility: 'visible' });
-  const mk = $('.hero-mark', h);
   const items = $$('[data-hero-item]', h);
   const tl = gsap.timeline({ paused: true });
   if (gl) tl.to(gl, { intro: 1, duration: 2.6, ease: 'power2.out' }, 0);
   tl.from(split.words, { yPercent: 120, duration: 1.4, stagger: 0.07, ease: 'expo.out' }, 0.25)
     .to(items, { opacity: 1, duration: 1 }, 0.9)
     .from(items, { y: 30, duration: 1.2, stagger: 0.1 }, 0.9)
-    .from($('.mk-base', mk), { drawSVG: '0%', duration: 1.6, ease: 'power2.inOut' }, 0.3)
-    .from(mk, { opacity: 0, scale: 0.9, rotate: -8, duration: 1.6 }, 0.3)
     .add(() => brassSheen(split.words), 1.4);
   intro.then(() => tl.play());
 
-  // scroll: the headline drifts and dims, the mark rises
+  // scroll: the headline drifts and dims
   gsap.to(title, { yPercent: -18, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('[data-hero-mark]', { yPercent: -60, rotate: 14, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
-
-  // the mark turns gently towards the pointer
-  if (!reduced) {
-    const rx = gsap.quickTo(mk, 'rotationY', { duration: 1.2, ease: 'power3' });
-    const ry = gsap.quickTo(mk, 'rotationX', { duration: 1.2, ease: 'power3' });
-    gsap.set('[data-hero-mark]', { perspective: 600 });
-    h.addEventListener('pointermove', (e) => {
-      rx((e.clientX / innerWidth - 0.5) * 30);
-      ry(-(e.clientY / innerHeight - 0.5) * 24);
-    });
-  }
 }
 
 // A band of brass light passes over the headline every few seconds.
@@ -314,8 +254,7 @@ function pageHero(intro) {
   const tl = gsap.timeline({ paused: true });
   if (gl) tl.to(gl, { intro: 1, duration: 2.2, ease: 'power2.out' }, 0);
   tl.from(words, { yPercent: 120, duration: 1.3, stagger: 0.06, ease: 'expo.out' }, 0.2)
-    .fromTo(items, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.5)
-    .from($('.phero-mark .mk-base', h), { drawSVG: '0%', duration: 1.4, ease: 'power2.inOut' }, 0.3);
+    .fromTo(items, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.5);
   intro.then(() => tl.play());
   gsap.to($('.phero-inner', h), { yPercent: -14, opacity: 0.4, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
 }
@@ -355,53 +294,125 @@ function statement() {
   if (desktop()) gsap.from('[data-st-frame]', { x: -40, y: 40, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%' } });
 }
 
-/* ---------- story: the logo morphs through its three directions ---------- */
-function story() {
-  const sec = $('[data-story]');
+/* ---------- statute shelf ---------- */
+function shelf() {
+  const sec = $('[data-shelf]');
   if (!sec) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 761px)', () => {
-    const svg = $('[data-story-mark]', sec);
-    const base = $('.mk-base', svg);
-    const glyph = $('.mk-glyph', svg);
-    const shadow = $('.mk-shadow', svg);
-    const chapters = $$('.chapter', sec);
-    const dots = $$('.story-dots li', sec);
-    $$('path', svg).forEach((p) => (p.style.transition = 'none'));
-    gsap.set(glyph, { opacity: 0, fill: '#f5efe2' });
-    gsap.set(chapters.slice(1), { opacity: 0, y: 40 });
-    const tl = gsap.timeline({
-      defaults: { ease: 'power2.inOut', duration: 1 },
-      scrollTrigger: {
-        trigger: sec,
-        pin: '.story-pin',
-        start: 'top top',
-        end: '+=220%',
-        scrub: 0.8,
-        onUpdate: (st) => {
-          const i = Math.min(2, Math.floor(st.progress * 2.999 + 0.25));
-          dots.forEach((d, j) => d.classList.toggle('on', j === i));
-        },
+  const books = $$('.book', sec);
+  const slots = $$('.shelf-row li', sec);
+  const caption = $('[data-shelf-caption]', sec);
+  const act = $('.sc-act', caption);
+  const area = $('.sc-area', caption);
+  const idle = [act.textContent, area.textContent];
+  const say = (a, b) => {
+    if (act.textContent === a) return;
+    gsap.killTweensOf([act, area]);
+    gsap.to([act, area], {
+      opacity: 0,
+      y: -6,
+      duration: 0.18,
+      ease: 'power1.in',
+      onComplete: () => {
+        act.textContent = a;
+        area.textContent = b;
+        gsap.fromTo([act, area], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.05 });
       },
     });
-    tl.to({}, { duration: 0.4 })
-      // column -> seal
-      .to(base, { morphSVG: { shape: STAGES.seal.base, shapeIndex: 'auto' } })
-      .to(shadow, { opacity: 0, x: -10, duration: 0.5 }, '<')
-      .to(glyph, { opacity: 1, duration: 0.5 }, '<0.5')
-      .to('.story-ring', { rotate: 120 }, '<-0.5')
-      .to(chapters[0], { opacity: 0, y: -40, duration: 0.5 }, '<')
-      .to(chapters[1], { opacity: 1, y: 0, duration: 0.5 }, '<0.5')
-      .to({}, { duration: 0.5 })
-      // seal -> arc
-      .to(base, { morphSVG: { shape: STAGES.arc.base, shapeIndex: 'auto' } })
-      .to(glyph, { morphSVG: { shape: STAGES.arc.glyph, shapeIndex: 'auto' }, fill: '#1f2a44' }, '<')
-      .to('.story-ring', { rotate: 240 }, '<')
-      .to(chapters[1], { opacity: 0, y: -40, duration: 0.5 }, '<')
-      .to(chapters[2], { opacity: 1, y: 0, duration: 0.5 }, '<0.5')
-      .to({}, { duration: 0.4 });
-    return () => gsap.set(chapters, { clearProps: 'all' });
+  };
+  books.forEach((b) => {
+    const on = () => say(b.dataset.act, b.dataset.area);
+    b.addEventListener('pointerenter', on);
+    b.addEventListener('focus', on);
   });
+  const row = $('.shelf-row', sec);
+  row.addEventListener('pointerleave', () => say(...idle));
+  row.addEventListener('focusout', (e) => !row.contains(e.relatedTarget) && say(...idle));
+
+  // the books are shelved one by one, then the board's brass edge draws under them
+  gsap
+    .timeline({ scrollTrigger: { trigger: '.shelf-case', start: 'top 78%' } })
+    .from(slots, { yPercent: -18, opacity: 0, duration: 1.1, stagger: 0.09, ease: 'expo.out' })
+    .from('.shelf-board', { scaleX: 0, duration: 1.4, ease: 'expo.out' }, 0.1)
+    .from('.shelf-glow', { opacity: 0, duration: 1.6 }, 0.3);
+
+  // a reading lamp follows the pointer along the spines
+  if (reduced) return;
+  const box = $('.shelf-case', sec);
+  const lx = gsap.quickTo(box, '--lx', { duration: 0.9, ease: 'power3' });
+  gsap.set(box, { '--lx': 50 });
+  box.addEventListener('pointermove', (e) => {
+    const r = box.getBoundingClientRect();
+    lx(((e.clientX - r.left) / r.width) * 100);
+  });
+}
+
+/* ---------- engraved decoration and the desk lamp ---------- */
+function decor() {
+  // guilloche rosette: bands of phase-shifted waves around a circle, like the lathe-work on stamp paper
+  const sym = $('#rosette');
+  if (sym && $('[data-rosette]')) {
+    const wave = (R, amp, k, copies) => {
+      let out = '';
+      for (let j = 0; j < copies; j++) {
+        const ph = (j / copies) * Math.PI * 2;
+        let d = '';
+        for (let s = 0; s <= 360; s++) {
+          const a = (s / 360) * Math.PI * 2;
+          const r = R + amp * Math.sin(k * a + ph);
+          d += (s ? 'L' : 'M') + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1);
+        }
+        out += '<path d="' + d + 'Z"/>';
+      }
+      return out;
+    };
+    sym.innerHTML =
+      [100, 81, 59, 30, 26].map((r) => '<circle r="' + r + '"/>').join('') + wave(90.5, 7, 24, 5) + wave(70, 9, 12, 6) + wave(44.5, 12, 8, 6);
+  }
+  $$('[data-rosette]').forEach((r, i) => {
+    gsap.from(r, { opacity: 0, scale: 0.86, duration: 2.2, ease: 'expo.out', scrollTrigger: { trigger: r.parentElement, start: 'top 80%' } });
+    if (reduced) return;
+    gsap.to(r, { rotate: i % 2 ? -70 : 70, ease: 'none', scrollTrigger: { trigger: r.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+  });
+
+  // the portico is drawn line by line as its section arrives
+  $$('[data-portico]').forEach((p) => {
+    gsap.from($$('path, circle', p), { drawSVG: '0%', duration: 1.8, stagger: 0.035, ease: 'power2.inOut', scrollTrigger: { trigger: p.parentElement, start: 'top 75%' } });
+  });
+
+  // the scales are drawn, then left gently swaying
+  $$('[data-scales]').forEach((s) => {
+    const sec = s.closest('section');
+    gsap.from($$('path, circle', s), { drawSVG: '0%', duration: 1.6, stagger: 0.05, ease: 'power2.inOut', scrollTrigger: { trigger: sec, start: 'top 70%' } });
+    if (reduced) return;
+    const tilt = { a: -5 };
+    const L = $('.sc-pan-l', s),
+      R = $('.sc-pan-r', s),
+      beam = $('.sc-beam', s);
+    const apply = () => {
+      const rad = (tilt.a * Math.PI) / 180;
+      gsap.set(beam, { rotation: tilt.a, svgOrigin: '200 78' });
+      // the pans hang straight down from the beam ends
+      gsap.set(L, { x: 138 - 138 * Math.cos(rad), y: -138 * Math.sin(rad) });
+      gsap.set(R, { x: 138 * Math.cos(rad) - 138, y: 138 * Math.sin(rad) });
+    };
+    apply();
+    const sway = gsap.to(tilt, { a: 5, duration: 4.5, ease: 'sine.inOut', yoyo: true, repeat: -1, onUpdate: apply, paused: true });
+    ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? sway.play() : sway.pause()) });
+  });
+
+  // ruled ledger lines drift behind the method cards
+  const ledger = $('.ledger');
+  if (ledger && !reduced) gsap.to(ledger, { backgroundPositionY: '-170px', ease: 'none', scrollTrigger: { trigger: ledger.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // a pool of lamp light follows the pointer across the paper
+  const lamp = $('[data-lamp]');
+  if (lamp && !reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    lamp.classList.add('is-held');
+    const x = gsap.quickTo(lamp, 'x', { duration: 1.6, ease: 'power3' });
+    const y = gsap.quickTo(lamp, 'y', { duration: 1.6, ease: 'power3' });
+    gsap.set(lamp, { x: innerWidth * 0.7, y: innerHeight * 0.4 });
+    addEventListener('pointermove', (e) => (x(e.clientX), y(e.clientY)), { passive: true });
+  }
 }
 
 /* ---------- practice filter (Flip) ---------- */
@@ -602,7 +613,7 @@ async function boot() {
   pageHero(intro);
   ticker();
   statement();
-  story();
+  shelf();
   practiceFilter();
   colonnade();
   processTrack();
@@ -610,7 +621,7 @@ async function boot() {
   photos();
   faq();
   lines();
-  cycleMarks();
+  decor();
   cursor();
   disclaimer(intro);
   form();
