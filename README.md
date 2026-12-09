@@ -17,6 +17,7 @@ npm run preview   # serve dist/ on http://localhost:4177
 | Page templates | `scripts/build-pages.mjs` |
 | Styles | `src/style.css` |
 | Animation | `src/main.js`, hero shader in `src/gl.js` |
+| Advocate photos | `public/images/*.webp`, cropped and graded from `PHOTOS/` by `python -I scripts/photos.py` (git-ignored originals) |
 | Logo marks and lettering | `src/marks.js`, generated from `LOGO/AT1-3.pdf` by `python -I scripts/extract-logo.py` |
 
 The three logo directions (Ionic column, AT seal, AT arc) share one 100×100 box and morph into each other: in the first-visit loader, the scroll-pinned "Three marks" story on the home page, the header and in-page marks, and the page-transition iris.

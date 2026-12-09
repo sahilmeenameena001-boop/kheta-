@@ -273,7 +273,8 @@ const counselSection = () => `
           (c) => `
       <article class="advocate" data-tilt>
         <div class="adv-frame">
-          <div class="adv-mono" aria-hidden="true"><span>${c.initials}</span></div>
+          <img src="/images/${c.photo}.webp" alt="${esc(c.name)}, Advocate, in court robes" width="900" height="1035" loading="lazy" decoding="async">
+          <span class="adv-shade" aria-hidden="true"></span>
           ${mark('arc', 'adv-mark')}
         </div>
         <div class="adv-text">
@@ -430,6 +431,13 @@ ${pageHero('About the chambers', 'Litigation. Appeals. <em>Arbitration.</em>', e
     <div>
       ${eyebrow('Who we are', 'I')}
       ${title('h2', 'Two advocates, <em>one chambers.</em>')}
+      <div class="about-photos">
+        ${counsel
+          .map(
+            (c, i) => `<figure class="ap ap-${i}" data-parallax="${i ? -12 : 6}"><div class="ap-img"><img src="/images/${c.office}.webp" alt="${esc(c.name)} in chambers" width="900" height="1125" loading="lazy" decoding="async"></div><figcaption>${esc(c.name)}</figcaption></figure>`,
+          )
+          .join('')}
+      </div>
     </div>
     <div class="prose" data-reveal>
       ${about.map((t) => `<p>${esc(t)}</p>`).join('')}

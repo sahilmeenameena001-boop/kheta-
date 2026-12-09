@@ -465,7 +465,19 @@ function tilt() {
     });
     card.addEventListener('pointerleave', () => (rx(0), ry(0)));
     gsap.from(f, { clipPath: 'inset(100% 0 0 0)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: card, start: 'top 85%' } });
-    gsap.from($('.adv-mono span', card), { yPercent: 40, opacity: 0, duration: 1.6, delay: 0.4, scrollTrigger: { trigger: card, start: 'top 85%' } });
+    gsap.from($('img', f), { scale: 1.25, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 85%' } });
+    gsap.from($('.adv-mark', f), { opacity: 0, rotate: -30, duration: 1.2, delay: 0.8, scrollTrigger: { trigger: card, start: 'top 85%' } });
+  });
+}
+
+/* ---------- about photos: curtain reveal and parallax ---------- */
+function photos() {
+  $$('.ap').forEach((fig, i) => {
+    const box = $('.ap-img', fig);
+    gsap.from(box, { clipPath: 'inset(0 0 100% 0)', duration: 1.6, delay: i * 0.2, ease: 'expo.inOut', scrollTrigger: { trigger: fig, start: 'top 85%' } });
+    gsap.from($('img', box), { scale: 1.3, duration: 2.2, delay: i * 0.2, ease: 'expo.out', scrollTrigger: { trigger: fig, start: 'top 85%' } });
+    if (!reduced && desktop())
+      gsap.to(fig, { yPercent: +fig.dataset.parallax, ease: 'none', scrollTrigger: { trigger: fig.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 }
 
@@ -574,6 +586,7 @@ async function boot() {
   colonnade();
   processTrack();
   tilt();
+  photos();
   faq();
   lines();
   cycleMarks();
