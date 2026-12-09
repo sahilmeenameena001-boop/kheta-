@@ -284,7 +284,6 @@ export const counsel = [
     photo: 'ak-supreme-court',
     office: 'ak-office',
     notes: [],
-    link: ['LinkedIn', 'https://www.linkedin.com/in/anmol-kheta-33533843'],
   },
 ];
 
