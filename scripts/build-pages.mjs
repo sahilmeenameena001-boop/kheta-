@@ -346,7 +346,7 @@ const counselSection = () => `
         <div class="adv-text">
           <h3>${esc(c.name)}</h3>
           <p class="adv-role">${esc(c.role)}</p>
-          <ul class="adv-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+          ${c.notes.length ? `<ul class="adv-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
           ${c.link ? `<a class="adv-link" href="${c.link[1]}" target="_blank" rel="noopener">${roll(c.link[0])}${arrow}</a>` : ''}
         </div>
       </article>`,

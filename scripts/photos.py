@@ -15,7 +15,7 @@ OUT = ROOT / 'public' / 'images'
 
 # name: (source file, face x, face y, aspect w/h, output width)
 CROPS = {
-    # ts-court and ak-court are made by scripts/court-backdrop.py (robed portraits set before the Supreme Court)
+    # ts-supreme-court and ak-supreme-court are made by scripts/court-backdrop.py (robed portraits set before the Supreme Court)
     'ts-office': ('Warm Corporate Office Portrait.png', 0.43, 0.31, 4 / 5, 900),
     'ak-office': ('Monochrome Professional Office Portrait.png', 0.50, 0.36, 4 / 5, 900),
 }

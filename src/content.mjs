@@ -272,17 +272,18 @@ export const counsel = [
     name: 'Tanya Srivastava',
     initials: 'TS',
     role: 'Advocate',
-    photo: 'ts-court',
+    photo: 'ts-supreme-court',
     office: 'ts-office',
-    notes: ['Enrolled 2017, Bar Council of Delhi (D/5404/2017)', 'Diploma in Corporate Law, ILS Law College (2015)', 'Diploma in Intellectual Property Law, Symbiosis Law School, Pune (2014)'],
+    // detail rows under the name were removed at the client's request (2026-12-09); the enrolment and diplomas stay on record in the INEX file
+    notes: [],
   },
   {
     name: 'Anmol Anil Kheta',
     initials: 'AK',
     role: 'Advocate',
-    photo: 'ak-court',
+    photo: 'ak-supreme-court',
     office: 'ak-office',
-    notes: ['Appears before the Supreme Court of India and the courts of Delhi'],
+    notes: [],
     link: ['LinkedIn', 'https://www.linkedin.com/in/anmol-kheta-33533843'],
   },
 ];

@@ -9,7 +9,7 @@ CC BY-SA 4.0): https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_01
 Save the original as PHOTOS/backdrop/supreme-court-of-india-01.jpg. The licence requires the credit
 shown in the site footer, and the composites are shared under the same licence.
 
-Writes public/images/{ts,ak}-court.webp. These are composites: the advocates were photographed
+Writes public/images/{ts,ak}-supreme-court.webp (a new name, so browsers do not show a cached older portrait). These are composites: the advocates were photographed
 elsewhere. Nothing about the people is redrawn; only what is behind them changes.
 """
 import sys
@@ -32,8 +32,8 @@ DOME_X, DOME_TOP = 1253, 53
 # name: source, face x, face y (fractions of the source, as in photos.py),
 #       dome x and dome top (fractions of the frame), backdrop width taken (px), blur (px at output size)
 SHOTS = {
-    'ts-court': ('Indian Advocate Before Historic Courthouse.png', 0.55, 0.50, 0.27, 0.11, 1890, 2.4),
-    'ak-court': ('Monochrome Portrait at the Courthouse.png', 0.55, 0.31, 0.76, 0.09, 1640, 4.2),
+    'ts-supreme-court': ('Indian Advocate Before Historic Courthouse.png', 0.55, 0.50, 0.27, 0.11, 1890, 2.4),
+    'ak-supreme-court': ('Monochrome Portrait at the Courthouse.png', 0.55, 0.31, 0.76, 0.09, 1640, 4.2),
 }
 
 
