@@ -2683,3 +2683,36 @@ main,
 .st-ph figcaption {
   z-index: 1;
 }
+
+/* ---------- updates: matters and press, each as a card (portraits on stone, the account on navy) ---------- */
+.updates { position: relative; padding: clamp(72px, 11vw, 150px) 0; }
+.updates-press { padding-top: 0; }
+.updates-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 34px); }
+.note { position: relative; display: grid; grid-template-columns: clamp(104px, 11vw, 158px) minmax(0, 1fr); background: var(--navy); color: var(--cream); box-shadow: 0 24px 50px -30px rgba(13, 22, 40, 0.7); overflow: hidden; scroll-margin-top: calc(var(--header) + 20px); transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease); }
+.note::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--brass); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease); }
+.note-faces { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 1.4vw, 20px); padding: 22px 12px; background: var(--stone); }
+.note-faces img { width: clamp(72px, 7.4vw, 108px); aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover; object-position: 50% 12%; border: 3px solid var(--paper); filter: grayscale(1) contrast(1.05); box-shadow: 0 8px 18px -8px rgba(13, 22, 40, 0.6); transition: transform 0.7s var(--ease); }
+.note-body { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.4vw, 36px) clamp(20px, 2.4vw, 36px) clamp(26px, 2.6vw, 38px); }
+.note-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 500 0.66rem/1.4 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass-hi); }
+.note-kind i { width: 22px; height: 1px; background: currentColor; opacity: 0.6; }
+.note h3 { font: 500 clamp(1.3rem, 1.75vw, 1.7rem)/1.16 var(--serif); letter-spacing: 0; color: var(--paper); }
+.note-text { font: 400 0.95rem/1.7 var(--sans); color: rgba(245, 239, 226, 0.84); }
+.note-ref { margin-top: auto; padding: 14px 64px 0 0; border-top: 1px solid var(--line-d); font: 400 0.84rem/1.55 var(--sans); color: rgba(245, 239, 226, 0.7); }
+.note-ref b { font-weight: 500; color: var(--brass-hi); }
+.note-mark { position: absolute; right: clamp(16px, 1.8vw, 26px); bottom: clamp(16px, 1.8vw, 24px); width: 40px; height: 40px; color: var(--brass-hi); opacity: 0.85; }
+.note:not(:has(.note-ref)) .note-body { padding-bottom: 70px; }
+.updates-note { max-width: 78ch; margin-top: clamp(28px, 4vw, 48px); font-size: 0.86rem; line-height: 1.65; color: var(--muted); }
+@media (hover: hover) {
+  .note:hover { transform: translateY(-6px); box-shadow: 0 34px 60px -30px rgba(13, 22, 40, 0.8); }
+  .note:hover::after { transform: none; }
+  .note:hover .note-faces img { transform: scale(1.05); }
+}
+@media (max-width: 1040px) { .notes { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .note { grid-template-columns: 1fr; }
+  .note-faces { flex-direction: row; justify-content: flex-start; padding: 16px 20px; }
+  .note-faces img { width: 64px; }
+}
+.updates { overflow: clip; }
+.updates-head { max-width: none; }

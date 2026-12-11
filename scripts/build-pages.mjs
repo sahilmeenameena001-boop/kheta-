@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { site, intro, statement, forumStrip, courts, forums, values, shelf, process, groups, practice, counsel, about, faqs, disclaimer } from '../src/content.mjs';
+import { matters, press } from '../src/updates.mjs';
 import { COLUMN_DISC, COLUMN_SHADOW, SEAL_SQUARE, SEAL_AT, ARC, ARC_AT, NAME, NAME_VIEWBOX, CHAMBERS, CHAMBERS_VIEWBOX } from '../src/marks.js';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -40,6 +41,7 @@ const NAV = [
   ['/', 'Home'],
   ['/about/', 'About'],
   ['/practice/', 'Practice'],
+  ['/updates/', 'Updates'],
   ['/contact/', 'Contact'],
 ];
 
@@ -378,6 +380,34 @@ const faqSection = () => `
   </div>
 </section>`;
 
+// One update in the house format: portraits of the counsel on the left; headline, account and reference on navy.
+const FACES = Object.fromEntries(counsel.map((c) => [c.initials.toLowerCase(), c]));
+const note = (u) => `
+<article class="note" id="${u.slug}" data-reveal>
+  <div class="note-faces">${u.who.map((w) => `<img src="/images/${FACES[w].office}.webp" alt="${esc(FACES[w].name)}" width="900" height="1125" loading="lazy" decoding="async">`).join('')}</div>
+  <div class="note-body">
+    <p class="note-kind"><span>${esc(u.court)}</span><i></i><span>${esc(u.when)}</span></p>
+    <h3>${esc(u.title)}</h3>
+    <p class="note-text">${esc(u.body)}</p>
+    ${u.ref ? `<p class="note-ref"><b>Reference:</b> ${esc(u.ref)}</p>` : ''}
+    ${mark('seal', 'note-mark')}
+  </div>
+</article>`;
+
+const updatesSection = () => `
+<section class="updates updates-home">
+  <div class="wrap">
+    <div class="sec-head updates-head">
+      <div>
+        ${eyebrow('From the chambers')}
+        ${title('h2', 'Recent <em>matters.</em>')}
+      </div>
+      <div data-reveal>${btn('/updates/', 'All updates', 'solid')}</div>
+    </div>
+    <div class="notes">${matters.slice(0, 2).map(note).join('')}</div>
+  </div>
+</section>`;
+
 const pageHero = (kicker, h1, lede, crumbs = []) => `
 <section class="phero" data-theme="dark">
   <canvas class="hero-gl" data-gl aria-hidden="true"></canvas>
@@ -502,6 +532,7 @@ add(
 ${practiceGrid()}
 ${colonnade()}
 ${processSection()}
+${updatesSection()}
 ${counselSection()}
 ${faqSection()}`,
 );
@@ -660,6 +691,35 @@ ${forums.map(([n, w]) => `        <div><dt>${esc(n)}</dt><dd>${esc(w)}</dd></div
       </div>
       <p class="form-status" data-form-status role="status"></p>
     </form>
+  </div>
+</section>`,
+);
+
+add(
+  '/updates/',
+  { id: 'updates', title: `Updates | ${site.firm}`, description: `Recent matters and press from the ${site.firm}, ${site.city}.` },
+  `
+${pageHero('Updates', 'From the <em>chambers.</em>', 'Recent matters before the courts, and the advocates in the press.', [[null, 'Updates']])}
+
+<section class="updates">
+  ${rosette('deco-g')}
+  <div class="wrap">
+    <div class="sec-head">
+      ${eyebrow('Before the courts', 'I')}
+      ${title('h2', 'Recent <em>matters.</em>')}
+    </div>
+    <div class="notes">${matters.map(note).join('')}</div>
+  </div>
+</section>
+
+<section class="updates updates-press">
+  <div class="wrap">
+    <div class="sec-head">
+      ${eyebrow('In the press', 'II')}
+      ${title('h2', 'The advocates, <em>quoted.</em>')}
+    </div>
+    <div class="notes">${press.map(note).join('')}</div>
+    <p class="updates-note" data-reveal>These notes record matters in which the advocates appeared and are published for information only. The outcome of a case depends on its own facts, and nothing here is a promise or prediction of a result in any other matter.</p>
   </div>
 </section>`,
 );

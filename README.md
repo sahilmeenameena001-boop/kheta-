@@ -25,3 +25,7 @@ The three logo directions (Ionic column, AT seal, AT arc) share one 100×100 box
 Palette from the identity proposal: midnight navy `#1f2a44` / `#14213d`, antique brass `#a88a63`, parchment `#f5efe2`. Fonts: Cormorant Garamond and Jost.
 
 `_legacy-export/` (git-ignored) is the client's template export the copy was reworded from.
+
+## Updates
+
+`src/updates.mjs` holds the chambers' updates (matters and press), written from the advocates' LinkedIn posts in one card format. Add a new entry at the top of `matters` or `press`; the Updates page and the home page section are generated from it.
