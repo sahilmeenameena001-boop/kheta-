@@ -719,7 +719,10 @@ ${pageHero('Updates', 'From the <em>chambers.</em>', 'Recent matters before the 
       ${title('h2', 'The advocates, <em>quoted.</em>')}
     </div>
     <div class="notes">${press.map(note).join('')}</div>
-    <p class="updates-note" data-reveal>These notes record matters in which the advocates appeared and are published for information only. The outcome of a case depends on its own facts, and nothing here is a promise or prediction of a result in any other matter.</p>
+    <div class="updates-foot">
+      <p class="updates-note" data-reveal>These notes record matters in which the advocates appeared and are published for information only. The outcome of a case depends on its own facts, and nothing here is a promise or prediction of a result in any other matter.</p>
+      <p class="updates-note updates-follow" data-reveal>These updates are first published on LinkedIn by the chambers and the advocates. <a href="https://www.linkedin.com/company/chambers-of-anmol-kheta-tanya-srivastava/" target="_blank" rel="noopener">Follow the chambers on LinkedIn ${arrow}</a></p>
+    </div>
   </div>
 </section>`,
 );

@@ -2702,7 +2702,12 @@ main,
 .note-ref b { font-weight: 500; color: var(--brass-hi); }
 .note-mark { position: absolute; right: clamp(16px, 1.8vw, 26px); bottom: clamp(16px, 1.8vw, 24px); width: 40px; height: 40px; color: var(--brass-hi); opacity: 0.85; }
 .note:not(:has(.note-ref)) .note-body { padding-bottom: 70px; }
-.updates-note { max-width: 78ch; margin-top: clamp(28px, 4vw, 48px); font-size: 0.86rem; line-height: 1.65; color: var(--muted); }
+.updates-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 34px); margin-top: clamp(28px, 4vw, 48px); }
+.updates-note { padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.86rem; line-height: 1.65; color: var(--muted); }
+.updates-follow a { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--navy); font-weight: 500; border-bottom: 1px solid var(--brass); padding-bottom: 2px; }
+.updates-follow a .ic-arrow { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform 0.5s var(--ease); }
+.updates-follow a:hover .ic-arrow { transform: translateX(4px); }
+@media (max-width: 1040px) { .updates-foot { grid-template-columns: 1fr; } }
 @media (hover: hover) {
   .note:hover { transform: translateY(-6px); box-shadow: 0 34px 60px -30px rgba(13, 22, 40, 0.8); }
   .note:hover::after { transform: none; }
